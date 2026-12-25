@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 
 export function Choice({ label, options, value, onChange, cols = 'grid-cols-2' }) {
   return (
@@ -106,3 +106,33 @@ export function FoldCard({ title, sub, children }) {
     </details>
   )
 }
+
+/** 누르면 짧은 설명이 열리는 물음표 안내 (휴대폰에서도 동작) */
+export function Tip({ label, children }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  return (
+    <span className="relative inline-block">
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} onBlur={() => setOpen(false)} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
+        className="min-h-11 rounded-xl border border-line bg-white px-3 text-sm font-semibold text-brand">{label}</button>
+      <span id={id} role="status" className={open ? 'absolute right-0 top-full z-10 mt-1 block w-64 rounded-xl bg-ink p-3 text-left text-sm leading-relaxed text-white shadow-lg' : 'hidden'}>{open && children}</span>
+    </span>
+  )
+}
+
+export function Check({ checked, onChange, disabled, label, hint, badge, end }) {
+  return (
+    <label className={`flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2 leading-snug ${checked ? 'border-brand bg-tint' : 'border-line bg-white'} ${disabled ? 'opacity-60' : 'cursor-pointer'}`}>
+      <input type="checkbox" className="size-5 shrink-0 accent-brand" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
+      <span className="min-w-0 flex-1"><span className="font-semibold">{label}</span> {badge}{hint && <span className="block text-sm text-sub">{hint}</span>}</span>
+      {end && <span className="num shrink-0 font-bold">{end}</span>}
+    </label>
+  )
+}
+
+export const Step = ({ n, title, sub }) => (
+  <div className="flex items-start gap-3">
+    <span aria-hidden="true" className="num mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-navy font-bold text-white">{n}</span>
+    <div><h2 className="text-xl font-extrabold sm:text-2xl">{title}</h2>{sub && <p className="mt-1 text-sub">{sub}</p>}</div>
+  </div>
+)

@@ -1,5 +1,6 @@
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { manwon, pct, won } from '../lib/format.js'
+import { FoldCard } from './controls.jsx'
 
 export const PARTS = [
   { key: 'principal', label: '내가 넣은 원금', color: 'var(--color-principal)' },
@@ -13,7 +14,7 @@ export function Breakdown({ result }) {
   const share = (key) => (result.total ? (result[key] / result.total) * 100 : 0)
   return (
     <section className="card">
-      <h2 className="h2">무엇으로 채워지나요?</h2>
+      <h3 className="h2">무엇으로 채워지나요?</h3>
       <div className="mt-4 flex h-6 gap-0.5" role="img" aria-label={PARTS.map((p) => `${p.label} ${pct(share(p.key))}`).join(', ')}>
         {PARTS.filter((p) => result[p.key] > 0).map((p) => (
           <div key={p.key} title={`${p.label} ${won(result[p.key])}`} className="first:rounded-l-sm last:rounded-r-sm" style={{ width: `${share(p.key)}%`, background: p.color }} />
@@ -53,11 +54,10 @@ const man = (v) => Math.round(v / 10000).toLocaleString()
 export function Timeline({ rows }) {
   const axis = { fontSize: 13, fill: '#52607a' }
   return (
-    <section className="card">
-      <h2 className="h2">매달 이렇게 쌓여요</h2>
+    <FoldCard title="매달 이렇게 쌓여요" sub="36개월 동안 늘어나는 금액을 그래프와 표로 보여 드려요.">
       <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">{PARTS.map((p) => <li key={p.key}><Dot color={p.color} />{p.label}</li>)}</ul>
       <div className="mt-3 h-64 sm:h-72">
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%" minWidth={1} minHeight={1} initialDimension={{ width: 320, height: 256 }}>
           <AreaChart data={rows} margin={{ top: 8, right: 14, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} stroke="#e6eaf0" />
             <XAxis dataKey="month" type="number" domain={[0, rows.length - 1]} ticks={[0, 12, 24, 36]} tickFormatter={(m) => (m ? `${m}개월` : '시작')} tick={axis} tickLine={false} axisLine={{ stroke: '#dbe1ea' }} />
@@ -79,6 +79,6 @@ export function Timeline({ rows }) {
         </div>
       </details>
       <p className="mt-2 text-sm text-sub">만기까지 유지할 때 붙을 이자를 달마다 나눠 보여 드려요. 중간에 해지하면 이 금액을 받지 못해요.</p>
-    </section>
+    </FoldCard>
   )
 }

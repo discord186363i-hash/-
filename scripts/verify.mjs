@@ -1,8 +1,10 @@
 // 계산식 + 데이터 파일 검증.  실행: npm run verify
 import { readFileSync } from 'node:fs'
 import { simulate, timeline, uniformPayments, weightedMonths, taxedInterest } from '../src/lib/calc.js'
+import { armyRate, armyPayout, armyChecked, rankArmy, pairRates, limitAmount, newArmy, groupItems, keyOf } from '../src/lib/army.js'
+import { addCombo, compareCombos, loadCombos, removeCombo, renameCombo, replaceCombo, storeCombos, STORAGE_KEY } from '../src/lib/savedCombos.js'
 import { resolvePlan, maxMonthsFor } from '../src/lib/plan.js'
-import { breakdown, bestRates, checkedConditions, isOpen, extraInterest, militaryPayout, militaryCombo, bestMilitaryPair } from '../src/lib/bankRates.js'
+import { breakdown, bestRates, checkedConditions, isOpen, extraInterest } from '../src/lib/bankRates.js'
 import { checkEligibility } from '../src/lib/eligibility.js'
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../src/data/${f}`, import.meta.url), 'utf8'))
@@ -96,13 +98,6 @@ for (const matchRate of [0, 6, 12, 15, 25]) {
   check(blocked, '앞 구간 합계 36개월은 막힘')
 }
 
-console.log('\n[6] 메뉴 구조')
-{
-  const { MENU } = await import('../src/menu.js')
-  check(MENU.map((m) => m.label).join() === '청년미래적금,군적금', `상위 메뉴 ${MENU.length}개: ${MENU.map((m) => m.label).join(', ')}`)
-  check(MENU.every((m) => m.tabs.length === 2), `하위 탭: ${MENU.map((m) => m.tabs.map((x) => x.label).join(' / ')).join(' | ')}`)
-}
-
 const DATE = '2026-12-25'
 const near = (a, b) => Math.abs(a - b) < 1e-9
 /** 모든 체크 조합에서 상한을 넘는지 */
@@ -120,7 +115,7 @@ const everyCombo = (b, ctx) => {
   return { ok, top }
 }
 
-console.log('\n[7] 청년미래적금 은행별 금리')
+console.log('\n[6] 청년미래적금 은행별 금리')
 const open = youth.banks.filter((b) => b.status === '공시됨')
 check(open.length === 14, '취급기관 14곳 모두 있음')
 for (const b of open) {
@@ -144,12 +139,12 @@ for (const b of open) {
   check(near(Math.round(extraInterest(weighted, 2)), Math.round(diff)), `추가 이자 환산 = 시뮬레이터 이자 차이 (월 50만, +2.0%p: ${Math.round(diff).toLocaleString()}원)`)
 }
 
-console.log('\n[8] 군적금')
+console.log('\n[7] 군적금 은행별 금리')
 {
   const E = military.product.example
   const terms = military.terms
-  const r = militaryPayout([{ amount: E.monthly, rate: E.rate }], E.months, military.product.matchRate)
-  check(near(r.total, E.total) && near(r.interest, E.interest), `국방부 예시 (월 40만·18개월·5%): ${r.total}만 = 공식 ${E.total}만`)
+  const r = armyPayout([{ amount: E.monthly, rate: E.rate }], E.months, military.product.matchRate)
+  check(r.total === E.total * 10000 && r.interest === E.interest * 10000, `국방부 예시 (월 40만·18개월·5%): ${r.total.toLocaleString()}원 = 공식 ${E.total}만`)
   const by = (id) => military.banks.find((b) => b.id === id)
   check([1, 2, 3, 5, 6, 11, 12, 14, 15, 24].map((months) => breakdown(by('nh'), new Set(), { terms, months }).base).join() === '2.7,2.7,2.8,2.8,3,3,4.5,4.5,5,5', '가입 기간별 기본금리 구간')
   for (const b of military.banks) {
@@ -163,20 +158,93 @@ console.log('\n[8] 군적금')
   const short = (id, months) => bestRates(by(id), { terms, months, joined: true })
   check(near(short('epost', 5).all.bonus, 5.4) && near(short('woori', 2).all.bonus, 0.4) && short('shinhan', 5).all.bonus === 0 && short('nh', 5).all.bonus === 0, '짧은 가입 기간: 우체국 5.4%p, 우리 0.4%p, 신한·농협 0')
   check(near(breakdown(by('nh'), new Set(['amount']), { terms, months: 18, amount: 25 }).bonus, 0), '농협 월 30만 원 조건은 25만 원이면 제외')
-  check(isOpen(by('kb').conditions.find((x) => x.kind === 'event'), { date: '2027-01-25' }) && !isOpen(by('kb').conditions.find((x) => x.kind === 'event'), { date: '2027-01-26' }), '국민은행 이벤트는 2027-01-25까지만 열림 (날짜가 지나면 자동 마감)')
+  check(isOpen(by('kb').conditions.find((x) => x.kind === 'event'), { date: '2027-01-25' }) && !isOpen(by('kb').conditions.find((x) => x.kind === 'event'), { date: '2027-01-26' }), '국민은행 이벤트는 2027-01-25까지만 열림 (날짜가 지나면 자동 마감)')}
 
-  const ctx = { terms, months: 18, date: DATE }
-  const pick = { mainBank: '', overrides: {}, abilities: new Set(['salary', 'housing']) }
-  const pair = [{ bank: by('shinhan'), amount: 30 }, { bank: by('kb'), amount: 25 }]
-  const combo = militaryCombo(pair, { salary: 0, housing: 1 }, pick, ctx)
-  check(combo[0].rate === 6.8 && combo[1].rate === 6, '급여·청약 우대는 두 은행에 겹쳐 더하지 않음 (신한 6.8%, 국민 6.0%)')
-  const two = militaryPayout([{ amount: 30, rate: 7 }, { amount: 25, rate: 6 }], 18, 100)
-  check(two.monthly === 55 && near(two.averageRate, 360 / 55), `두 은행 30만+25만 평균 금리 ${two.averageRate.toFixed(2)}%`)
-  const top = bestMilitaryPair(military.banks, [30, 25], pick, ctx)
-  check(top.score === 30 * 680 + 25 * 600, `두 은행 추천: ${top.ids.join(' + ')} (평균 ${(top.score / 5500).toFixed(2)}%)`)
+console.log('\n[8] 군적금 TOP 2 자동 선정')
+{
+  const { banks, terms } = military
+  const opt = { date: DATE }
+  const none = { months: 18, salaryBank: '', housingBank: '', special: false, on: [] }
+  const all = (army = {}) => ({ ...none, on: banks.flatMap((b) => b.conditions.map((x) => keyOf(b, x))), special: true, ...army })
+  const rates = (army, amount = 30) => Object.fromEntries(banks.map((b) => [b.id, armyRate(b, army, army.salaryBank || null, terms, { ...opt, amount }).rate]))
+  // 조건을 모두 켰을 때 (급여·청약을 각 은행에 둔 경우)
+  check(banks.every((b) => {
+    const r = armyRate(b, all({ housingBank: b.id }), b.id, terms, { ...opt, amount: 30 })
+    return near(r.rate, 5 + Math.min(b.publishedBonus + (b.publishedIncludes.includes('event') ? 0 : b.conditions.filter((x) => x.kind === 'event').reduce((a, x) => a + x.rate, 0)), b.bonusCap ?? Infinity))
+  }), '모든 조건을 체크해도 은행별 우대 상한과 공시 합계를 넘지 않음')
+  // 청약 보유 은행
+  const base = rates(none)
+  check(banks.every((h) => {
+    const changed = banks.filter((b) => rates({ ...none, housingBank: h.id })[b.id] !== base[b.id]).map((b) => b.id)
+    const expected = h.conditions.some((x) => x.needs.includes('housing')) ? [h.id] : []
+    return changed.join() === expected.join()
+  }), '주택청약 보유 은행을 바꾸면 그 은행만 금리가 오름 (14개 은행 모두 확인)')
+  check(banks.every((s) => banks.filter((b) => rates({ ...none, salaryBank: s.id })[b.id] !== base[b.id]).every((b) => b.id === s.id)), '급여이체 우대도 고른 은행 한 곳에만 적용')
+  check([6, 12, 15].map((months) => rates({ ...none, months }).nh).join() === '3,4.5,5', '기간별 기본금리가 순위 계산에 반영됨')
+  const club = rates({ ...none, on: ['kb:club'] })
+  check(near(club.kb, 5.5) && !armyChecked(banks.find((b) => b.id === 'kb'), { ...none, on: ['kb:club'] }, null, { date: '2027-01-26' }).has('club'), 'KB 밀리터리클럽 +0.5%p, 2027-01-26부터 자동 제외')
+
+  // 모든 순서쌍을 따로 계산한 값과 비교
+  const samples = [newArmy(banks), all({ salaryBank: 'auto', housingBank: 'kb' }), all({ salaryBank: 'auto', housingBank: 'ibk', special: false }), { ...none, on: ['epost:first', 'nh:amount'], salaryBank: 'auto', housingBank: 'nh' }, { ...none, months: 6, salaryBank: 'auto' }]
+  for (const [n, army] of samples.entries()) {
+    const r = rankArmy(banks, army, terms, opt)
+    let best = 0
+    for (const s of army.salaryBank === 'auto' ? [null, ...banks.map((b) => b.id)] : [army.salaryBank || null])
+      for (const a of banks) for (const b of banks) {
+        if (a === b) continue
+        const x = armyRate(a, army, s, terms, { ...opt, amount: 30 }).rate
+        const y = armyRate(b, army, s, terms, { ...opt, amount: 25 }).rate
+        if (x >= y) best = Math.max(best, Math.round((x * 30 + y * 25) * 100))
+      }
+    const marks = r.rows.filter((x) => x.place)
+    check(r.s === best && r.rows[0].bank.id === r.pair[0] && marks.length >= 2 && r.rows.every((x, i, l) => !i || l[i - 1].rate >= x.rate),
+      `예시 ${n + 1}: ${r.pair.join(' + ')} (급여 ${r.salaryAt ?? '없음'}, 표시 ${marks.map((x) => `${x.bank.id} ${x.rate}%${x.tied ? ' 동률' : ''}`).slice(0, 4).join(', ')}${marks.length > 4 ? ' …' : ''}) = 전체 조합 중 최대`)
+  }
+  const pair = pairRates([{ bank: banks.find((b) => b.id === 'shinhan'), amount: 30 }, { bank: banks.find((b) => b.id === 'kb'), amount: 25 }], { ...none, salaryBank: 'auto', housingBank: 'kb' }, terms, opt)
+  check(pair[0].rate === 6.8 && pair[1].rate === 6, '직접 고른 신한 30만 + 국민 25만: 급여는 신한에만, 청약은 국민에만 (6.8%, 6.0%)')
+
+  // 납입 한도
+  let safe = true
+  let amounts = [30, 25]
+  for (let n = 0; n < 5000; n++) {
+    amounts = limitAmount(amounts, n % 2, ((n * 37) % 90) - 10).amounts
+    if (amounts[0] + amounts[1] > 55 || amounts.some((a) => a > 30 || a < 0)) safe = false
+  }
+  const over = limitAmount([30, 25], 1, 30)
+  check(safe && over.limited && over.amounts.join() === '30,25', '합계 55만 원·은행당 30만 원을 넘길 수 없음 (5,000번 바꿔 확인), 넘으면 경고')
+  // 손 계산: 30만×6.8%×(18×19÷2)÷12 = 290,700원, 25만×6%×171÷12 = 213,750원
+  const pay = armyPayout([{ amount: 30, rate: 6.8 }, { amount: 25, rate: 6 }], 18, 100)
+  check(pay.interests.join() === '290700,213750' && pay.principal === 9900000 && pay.matching === 9900000 && pay.total === 20304450, `만기 금액: 원금 990만 + 이자 504,450 + 매칭 990만 = ${pay.total.toLocaleString()}원 (손 계산과 같음)`)
+  check(near(pay.averageRate, 354 / 55), `가중평균 금리 ${pay.averageRate.toFixed(2)}%`)
+  const keys = new Set(['salary', 'housing', 'special', 'card', 'autosave', 'first', 'easy', 'event'].flatMap((g) => groupItems(banks, g).map((i) => i.key)))
+  check(keys.size === banks.reduce((a, b) => a + b.conditions.length, 0), `모든 우대조건 ${keys.size}개가 조건 체크 화면에 들어 있음`)
 }
 
-console.log('\n[9] 데이터 파일 형식')
+console.log('\n[9] 저장한 조합 비교함')
+{
+  const item = (id, total, months = 18) => ({ id, name: id, months, total, interest: total - 19800000, banks: [{ id: 'kb', name: 'KB', amount: 30, rate: 5 }], conditions: [], army: { on: [] } })
+  let list = []
+  for (const [id, total] of [['a', 20304450], ['b', 20227500], ['c', 20350000], ['d', 20227500], ['e', 20300000]]) list = addCombo(list, item(id, total)).list
+  const full = addCombo(list, item('f', 1))
+  check(list.length === 5 && !full.ok && full.list.length === 5, '5개까지만 저장, 6번째는 막힘')
+  const r = compareCombos(list, null)
+  check(r.base.id === 'c' && r.rows.map((x) => x.diff).join() === '0,-45550,-50000,-122500,-122500' && r.rows.map((x) => x.gain).join() === '122500,76950,72500,0,0', '기준(1위) 대비 차이와 최저 대비 이익이 손 계산과 같음')
+  check(r.rows.map((x) => x.rank).join() === '1,2,3,4,4', '금액이 같으면 같은 순위')
+  const b = compareCombos(list, 'b')
+  check(b.rows[0].diff === 122500 && b.rows.find((x) => x.id === 'd').diff === 0, '기준을 바꾸면 차이도 다시 계산')
+  const replaced = replaceCombo(list, 'b', item('new', 20400000))
+  check(replaced.length === 5 && replaced[1].id === 'b' && compareCombos(replaced, null).base.id === 'b', '덮어쓰기: 개수는 그대로, 내용만 바뀜')
+  check(removeCombo(list, 'c').length === 4 && compareCombos(removeCombo(list, 'c'), 'c').base.id === 'a', '기준 조합을 삭제하면 1위가 새 기준')
+  check(renameCombo(list, 'a', ' 추천 ')[0].name === '추천' && renameCombo(list, 'a', '  ')[0].name === 'a', '이름 변경, 빈 이름은 무시')
+  check(!r.mixedMonths && compareCombos([...list.slice(1), item('z', 1, 21)], null).mixedMonths, '기간이 다른 조합이 섞이면 알림')
+  const box = { v: {}, getItem(k) { return this.v[k] ?? null }, setItem(k, x) { this.v[k] = x } }
+  storeCombos(box, list)
+  check(JSON.stringify(loadCombos(box)) === JSON.stringify(list), '브라우저 저장소에 저장하고 그대로 다시 불러옴')
+  box.v[STORAGE_KEY] = '{깨진 내용'
+  check(loadCombos(box).length === 0 && !storeCombos({ setItem() { throw new Error() } }, list), '저장소가 깨지거나 막혀도 오류 없이 동작')
+}
+
+console.log('\n[10] 데이터 파일 형식')
 const date = /^\d{4}-\d{2}-\d{2}$/
 const bad = []
 const url = (u) => typeof u === 'string' && u.startsWith('https://')

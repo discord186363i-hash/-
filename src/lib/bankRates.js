@@ -73,38 +73,3 @@ export function bankDifficulty(bank) {
 
 /** 금리가 bonus(%p)만큼 오를 때 늘어나는 이자. weighted = Σ(납입액 × 남은 개월) */
 export const extraInterest = (weighted, bonus) => (weighted * bonus) / 100 / 12
-
-// ---- 군적금 두 은행 조합 ----
-
-/** 한 은행에서만 채울 수 있는 조건 (청약통장은 전 금융기관 1인 1계좌, 급여 통장은 한 곳으로 봄) */
-export const ONE_BANK_ONLY = ['salary', 'housing']
-
-/** picks = [{ bank, amount }], shared = { salary: 0 또는 1, housing: 0 또는 1 } (어느 은행에서 받을지) */
-export function militaryCombo(picks, shared, pick, ctx) {
-  return picks.map(({ bank, amount }, i) => {
-    const o = { ...ctx, amount }
-    const checked = checkedConditions(bank, pick, o)
-    if (picks.length > 1) for (const x of bank.conditions) if (x.needs.some((n) => ONE_BANK_ONLY.includes(n) && shared[n] !== i)) checked.delete(x.id)
-    return { bank, amount, ...breakdown(bank, checked, o) }
-  })
-}
-
-/** 모든 은행 조합 중 평균 금리가 가장 높은 두 곳 */
-export function bestMilitaryPair(banks, amounts, pick, ctx) {
-  let best = null
-  for (const a of banks) for (const b of banks) if (a !== b)
-    for (const shared of [{ salary: 0, housing: 0 }, { salary: 0, housing: 1 }, { salary: 1, housing: 0 }, { salary: 1, housing: 1 }]) {
-      const score = sum(militaryCombo([{ bank: a, amount: amounts[0] }, { bank: b, amount: amounts[1] }], shared, pick, ctx), (x) => x.amount * c(x.rate))
-      if (!best || score > best.score) best = { score, ids: [a.id, b.id], shared }
-    }
-  return best
-}
-
-/** 군적금 만기 금액 (만원 단위). accounts = [{ amount, rate }] */
-export function militaryPayout(accounts, months, matchRate) {
-  const monthly = sum(accounts, (a) => a.amount)
-  const principal = monthly * months
-  const interest = sum(accounts, (a) => extraInterest(a.amount * ((months * (months + 1)) / 2), a.rate))
-  const matching = (principal * matchRate) / 100
-  return { principal, interest, matching, total: principal + interest + matching, monthly, averageRate: monthly ? sum(accounts, (a) => a.amount * a.rate) / monthly : 0 }
-}

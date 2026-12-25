@@ -3,7 +3,7 @@ import { simulate, timeline, uniformPayments } from '../lib/calc.js'
 import { resolvePlan } from '../lib/plan.js'
 import { manwon, pct, won } from '../lib/format.js'
 import Disclaimer from './Disclaimer.jsx'
-import { Choice, SliderField } from './controls.jsx'
+import { Choice, FoldCard, SliderField } from './controls.jsx'
 import SegmentPlanner, { PlanCompare } from './SegmentPlanner.jsx'
 import ConditionCheck from './ConditionCheck.jsx'
 import { Breakdown, Timeline } from './Results.jsx'
@@ -33,7 +33,7 @@ export default function Simulator({ state, setState, onOpenBanks }) {
     <div className="space-y-5">
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <section className="card space-y-6">
-          <h2 className="h2">조건을 골라 주세요</h2>
+          <h3 className="h2">납입 계획을 정해 주세요</h3>
           <Choice label="적용 기준" value={basis} onChange={changeBasis}
             options={Object.entries(policies.bases).map(([id, b]) => ({ id, label: b.label }))} />
           <Choice label="가입 유형" value={typeId} onChange={(v) => set({ typeId: v })} cols="grid-cols-3"
@@ -41,7 +41,7 @@ export default function Simulator({ state, setState, onOpenBanks }) {
           <p className="-mt-3 text-sm text-sub">{type.desc}. {policies.bases[basis].status}</p>
           <SliderField id="rate" label="적용 금리" unit="%" value={rate} min={P.rateMin} max={P.rateMax} step={0.1} onChange={(v) => set({ rate: v, rateFrom: null })}
             hint={rateFrom ? `${rateFrom}에서 내 조건으로 받을 수 있는 예상 금리를 넣었어요.` : P.rateNote} />
-          <button type="button" onClick={onOpenBanks} className="-mt-3 min-h-11 text-left font-semibold text-brand underline underline-offset-4">은행별로 내 예상 금리 알아보기</button>
+          <button type="button" onClick={onOpenBanks} className="-mt-3 min-h-11 text-left font-semibold text-brand underline underline-offset-4">위에서 은행을 골라 내 예상 금리 넣기</button>
           <Choice label="납입 방식" value={mode} onChange={(v) => set({ mode: v })}
             options={[{ id: 'even', label: '균등 납입', sub: '매달 같은 금액' }, { id: 'segments', label: '구간별 납입', sub: '기간마다 다른 금액' }]} />
           {even ? <>
@@ -53,7 +53,7 @@ export default function Simulator({ state, setState, onOpenBanks }) {
 
         <div className="space-y-5">
         <section className="rounded-2xl bg-navy p-5 text-white sm:p-7" aria-live="polite">
-          <h2 className="text-white/80">3년 만기 예상 수령액</h2>
+          <h3 className="text-white/80">3년 만기 예상 수령액</h3>
           <p className="num mt-1 text-4xl font-extrabold tracking-tight sm:text-5xl">{manwon(result.total)}</p>
           <p className="num mt-2 text-white/80">정확히는 {won(result.total)}</p>
           <dl className="num mt-6 space-y-3 border-t border-white/20 pt-5">
@@ -80,8 +80,7 @@ export default function Simulator({ state, setState, onOpenBanks }) {
 
       <Comparison input={input} />
 
-      <section className="card">
-        <h2 className="h2">모집 일정</h2>
+      <FoldCard title="모집 일정" sub="1·2차 결과와 3차 예정이에요.">
         <dl className="mt-3">
           {policies.schedule.map((s) => (
             <div key={s.label} className="grid gap-x-4 border-b border-line py-3 last:border-0 sm:grid-cols-[9rem_1fr_auto]">
@@ -91,7 +90,7 @@ export default function Simulator({ state, setState, onOpenBanks }) {
             </div>
           ))}
         </dl>
-      </section>
+      </FoldCard>
 
       <LeapSwitch />
       <Method />
@@ -111,9 +110,8 @@ function Comparison({ input }) {
   })
   const max = Math.max(...rows.map((r) => r.b), 1)
   return (
-    <section className="card">
-      <h2 className="h2">2026년 기준과 2027년 개편, 얼마나 달라지나요?</h2>
-      <p className="mt-1 text-sub">위에서 고른 금액·금리·기간으로 비교했어요. 2026년 가입자는 소급 적용이 모두 반영됐을 때 금액이에요.</p>
+    <FoldCard title="2026년 기준과 2027년 개편 비교" sub="유형별로 받는 금액이 얼마나 달라지는지 보여 드려요.">
+      <p className="mt-4 text-sub">위에서 고른 금액·금리·기간으로 비교했어요. 2026년 가입자는 소급 적용이 모두 반영됐을 때 금액이에요.</p>
       <div className="num mt-5 grid gap-6 md:grid-cols-3 md:gap-8">
         {rows.map((r) => (
           <div key={r.id}>
@@ -126,7 +124,7 @@ function Comparison({ input }) {
         ))}
       </div>
       <p className="mt-5 text-sm text-sub">2026년에 ‘세제혜택 전용’으로 가입한 분이 2027년에 일반형 기여금을 받게 되는지는 아직 구체적으로 안내되지 않았어요.</p>
-    </section>
+    </FoldCard>
   )
 }
 
