@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { simulate, timeline, uniformPayments, weightedMonths, taxedInterest } from '../src/lib/calc.js'
 import { resolvePlan, maxMonthsFor } from '../src/lib/plan.js'
-import { youthRate, bestYouthRate, matchConditions, militaryRate, militaryPayout, militaryCombo, bestMilitaryPair } from '../src/lib/bankRates.js'
+import { breakdown, bestRates, checkedConditions, isOpen, extraInterest, militaryPayout, militaryCombo, bestMilitaryPair } from '../src/lib/bankRates.js'
 import { checkEligibility } from '../src/lib/eligibility.js'
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../src/data/${f}`, import.meta.url), 'utf8'))
@@ -96,71 +96,108 @@ for (const matchRate of [0, 6, 12, 15, 25]) {
   check(blocked, '앞 구간 합계 36개월은 막힘')
 }
 
-console.log('\n[6] 청년미래적금 은행별 우대금리')
-const open = youth.banks.filter((b) => b.status === '공시됨')
-for (const b of open) {
-  // 모든 체크박스 조합을 검사
+console.log('\n[6] 메뉴 구조')
+{
+  const { MENU } = await import('../src/menu.js')
+  check(MENU.map((m) => m.label).join() === '청년미래적금,군적금', `상위 메뉴 ${MENU.length}개: ${MENU.map((m) => m.label).join(', ')}`)
+  check(MENU.every((m) => m.tabs.length === 2), `하위 탭: ${MENU.map((m) => m.tabs.map((x) => x.label).join(' / ')).join(' | ')}`)
+}
+
+const DATE = '2026-12-25'
+const near = (a, b) => Math.abs(a - b) < 1e-9
+/** 모든 체크 조합에서 상한을 넘는지 */
+const everyCombo = (b, ctx) => {
   const ids = b.conditions.map((x) => x.id)
   let top = 0
-  for (let m = 0; m < 2 ** ids.length; m++) top = Math.max(top, youthRate(b, new Set(ids.filter((_, i) => m & (1 << i)))).rate)
-  const total = b.conditions.reduce((a, x) => a + x.rate, 0)
-  check(top === b.maxRate && b.maxRate === b.baseRate + b.maxBonus, `${b.name}: 조건 합계 ${total.toFixed(1)}%p → 최고 ${top}% (상한 ${b.maxRate}%)`)
+  let ok = true
+  for (let m = 0; m < 2 ** ids.length; m++) {
+    const r = breakdown(b, new Set(ids.filter((_, i) => m & (1 << i))), ctx)
+    if (b.bonusCap != null && r.bonus > b.bonusCap + 1e-9) ok = false
+    for (const [g, cap] of Object.entries(b.groupCaps ?? {})) if (r.items.filter((i) => i.x.group === g).reduce((a, i) => a + i.applied, 0) > cap + 1e-9) ok = false
+    if (!near(r.raw, r.bonus + r.over) || !near(r.rate, r.base + r.bonus)) ok = false
+    top = Math.max(top, r.rate)
+  }
+  return { ok, top }
+}
+
+console.log('\n[7] 청년미래적금 은행별 금리')
+const open = youth.banks.filter((b) => b.status === '공시됨')
+check(open.length === 14, '취급기관 14곳 모두 있음')
+for (const b of open) {
+  const { ok, top } = everyCombo(b)
+  check(ok && near(top, b.publishedMax), `${b.name}: 기본 ${b.baseRate} + 우대(상한 ${b.bonusCap}) = ${top}% = 공시 최고 ${b.publishedMax}%, 모든 체크 조합에서 상한 이하`)
 }
 {
   const by = (id) => open.find((b) => b.id === id)
-  check(youthRate(by('woori'), new Set(['salary', 'first', 'card'])).bonus === 2, '우리은행 기본 우대 2.5%p → 2.0%p로 제한')
-  check(bestYouthRate(by('woori'), { joined: false }) === 7.7 && bestYouthRate(by('epost'), { joined: false }) === 7, '기간이 끝난 이벤트 제외: 우리 7.7%, 우체국 7.0%')
-  check(youthRate(by('kakao'), new Set(['card30', 'card50'])).bonus === 0.6, '카카오뱅크 카드 우대는 둘 중 높은 하나만')
-  const pick = (mainBank) => matchConditions(by('shinhan'), new Set(['salary', 'first']), { mainBank, joined: false })
-  const w = (set) => matchConditions(by('woori'), new Set(set), { mainBank: '', joined: false })
-  check(!w(['salary']).has('salary') && w(['salary', 'marketing']).has('salary'), '우리은행 소득 입금 우대는 마케팅 동의가 있어야 적용')
-  check(pick('kb').has('salaryNew') && !pick('shinhan').has('salaryNew') && !pick('shinhan').has('first'), '주거래 은행이면 첫 거래 우대 제외')
+  const g = (id) => bestRates(by(id), { date: DATE }).general.rate
+  check(near(g('woori'), 7.7) && near(g('epost'), 7), '이벤트를 뺀 일반 최고금리: 우리 7.7%, 우체국 7.0%')
+  const w = breakdown(by('woori'), new Set(['salary', 'first', 'card']))
+  check(near(w.raw, 2.5) && near(w.bonus, 2) && near(w.over, 0.5), '우리은행: 단순 합계 2.5%p → 묶음 한도 2.0%p, 초과분 0.5%p')
+  const i = breakdown(by('ibk'), new Set(by('ibk').conditions.map((x) => x.id)))
+  check(near(i.raw, 3.5) && near(i.bonus, 3) && near(i.over, 0.5), '기업은행: 단순 합계 3.5%p → 한도 3.0%p, 초과분 0.5%p')
+  check(near(breakdown(by('kakao'), new Set(['card30', 'card50'])).bonus, 0.6), '카카오뱅크 카드 우대는 둘 중 높은 하나만')
+  const pick = (id, list, o = {}) => checkedConditions(by(id), { mainBank: '', overrides: {}, abilities: new Set(list), ...o }, { date: DATE })
+  check(pick('shinhan', ['salary', 'first']).has('salaryNew') && !pick('shinhan', ['salary', 'first'], { mainBank: 'shinhan' }).has('salaryNew'), '주거래 은행이면 첫 거래 우대 제외')
+  check(!pick('woori', ['salary']).has('salary') && pick('woori', ['salary', 'marketing']).has('salary'), '우리은행 소득 입금 우대는 마케팅 동의가 있어야 적용')
+  const weighted = weightedMonths(uniformPayments(500000, 36, 36))
+  const diff = run({ rate: 7, matchRate: 6 }).interest - run({ rate: 5, matchRate: 6 }).interest
+  check(near(Math.round(extraInterest(weighted, 2)), Math.round(diff)), `추가 이자 환산 = 시뮬레이터 이자 차이 (월 50만, +2.0%p: ${Math.round(diff).toLocaleString()}원)`)
 }
 
-console.log('\n[7] 군적금')
+console.log('\n[8] 군적금')
 {
   const E = military.product.example
+  const terms = military.terms
   const r = militaryPayout([{ amount: E.monthly, rate: E.rate }], E.months, military.product.matchRate)
-  check(Math.abs(r.total - E.total) < 0.01 && Math.abs(r.interest - E.interest) < 0.01, `국방부 예시 (월 40만·18개월·5%): ${r.total}만 = 공식 ${E.total}만`)
-  const rate = (id, o) => militaryRate(military.banks.find((b) => b.id === id), military.terms, o)
-  check([1, 2, 3, 5, 6, 11, 12, 14, 15, 24].map((months) => rate('nh', { months }).base).join() === '2.7,2.7,2.8,2.8,3,3,4.5,4.5,5,5', '가입 기간별 기본금리 구간')
-  // 은행이 공시한 '최고 우대' 합계와 비교
-  for (const [id, months, max] of [['shinhan', 18, 5.6], ['hana', 18, 5.5], ['kb', 18, 5], ['epost', 18, 6], ['epost', 5, 5.4], ['woori', 18, 1], ['woori', 2, 0.4], ['shinhan', 5, 0], ['gwangju', 18, 0.5], ['im', 18, 0.5]]) {
-    const x = rate(id, { months, special: true })
-    check(Math.abs(x.general + x.special - max) < 1e-9, `${id} ${months}개월: 우대 합계 ${(x.general + x.special).toFixed(1)}%p = 공시 최고 ${max}%p`)
+  check(near(r.total, E.total) && near(r.interest, E.interest), `국방부 예시 (월 40만·18개월·5%): ${r.total}만 = 공식 ${E.total}만`)
+  const by = (id) => military.banks.find((b) => b.id === id)
+  check([1, 2, 3, 5, 6, 11, 12, 14, 15, 24].map((months) => breakdown(by('nh'), new Set(), { terms, months }).base).join() === '2.7,2.7,2.8,2.8,3,3,4.5,4.5,5,5', '가입 기간별 기본금리 구간')
+  for (const b of military.banks) {
+    const ctx = { terms, months: 18, joined: true }
+    const part = (kinds) => b.conditions.filter((x) => kinds.includes(x.kind)).reduce((a, x) => a + x.rate, 0)
+    const total = Math.min(part(['general', ...b.publishedIncludes]), b.bonusCap ?? Infinity)
+    const { general } = bestRates(b, ctx)
+    check(near(total, b.publishedBonus) && near(general.rate, 5 + Math.min(part(['general']), b.bonusCap ?? Infinity)) && everyCombo(b, ctx).ok,
+      `${b.name}: 일반 최고 ${general.rate.toFixed(1)}%${part(['special']) ? ` | 기초생활수급자 +${part(['special'])}%p 별도` : ''}${part(['event']) ? ` | 이벤트 +${part(['event'])}%p 별도` : ''} | 공시 우대 합계 ${b.publishedBonus}%p 일치`)
   }
-  {
-    const bank = (id) => military.banks.find((b) => b.id === id)
-    const o = { months: 18, categories: new Set(['salary', 'housing']), special: false }
-    const combo = militaryCombo([{ bank: bank('shinhan'), amount: 30 }, { bank: bank('kb'), amount: 25 }], military.terms, o)
-    // 급여 1.8%p는 신한(30만), 청약 1.0%p는 국민(25만)에만 붙어야 함
-    check(combo[0].rate === 6.8 && combo[1].rate === 6, '급여·청약 우대는 두 은행에 겹쳐 더하지 않음 (신한 6.8%, 국민 6.0%)')
-    check(bestMilitaryPair(military.banks, military.terms, [30, 25], o).join() === 'shinhan,kb', '두 은행 추천: 신한 30만 + 국민 25만')
-  }
-  check(rate('kb', { months: 18 }).special === 0, '취약계층 우대는 따로 고르지 않으면 포함되지 않음')
-  check(rate('nh', { months: 18, amount: 25 }).general === 0.5 && rate('nh', { months: 18, amount: 30 }).general === 1, '농협 월 30만 원 조건은 25만 원이면 제외')
+  const short = (id, months) => bestRates(by(id), { terms, months, joined: true })
+  check(near(short('epost', 5).all.bonus, 5.4) && near(short('woori', 2).all.bonus, 0.4) && short('shinhan', 5).all.bonus === 0 && short('nh', 5).all.bonus === 0, '짧은 가입 기간: 우체국 5.4%p, 우리 0.4%p, 신한·농협 0')
+  check(near(breakdown(by('nh'), new Set(['amount']), { terms, months: 18, amount: 25 }).bonus, 0), '농협 월 30만 원 조건은 25만 원이면 제외')
+  check(isOpen(by('kb').conditions.find((x) => x.kind === 'event'), { date: '2027-01-25' }) && !isOpen(by('kb').conditions.find((x) => x.kind === 'event'), { date: '2027-01-26' }), '국민은행 이벤트는 2027-01-25까지만 열림 (날짜가 지나면 자동 마감)')
+
+  const ctx = { terms, months: 18, date: DATE }
+  const pick = { mainBank: '', overrides: {}, abilities: new Set(['salary', 'housing']) }
+  const pair = [{ bank: by('shinhan'), amount: 30 }, { bank: by('kb'), amount: 25 }]
+  const combo = militaryCombo(pair, { salary: 0, housing: 1 }, pick, ctx)
+  check(combo[0].rate === 6.8 && combo[1].rate === 6, '급여·청약 우대는 두 은행에 겹쳐 더하지 않음 (신한 6.8%, 국민 6.0%)')
   const two = militaryPayout([{ amount: 30, rate: 7 }, { amount: 25, rate: 6 }], 18, 100)
-  check(two.monthly === 55 && Math.abs(two.averageRate - 360 / 55) < 1e-9, `두 은행 30만+25만 평균 금리 ${two.averageRate.toFixed(2)}%`)
+  check(two.monthly === 55 && near(two.averageRate, 360 / 55), `두 은행 30만+25만 평균 금리 ${two.averageRate.toFixed(2)}%`)
+  const top = bestMilitaryPair(military.banks, [30, 25], pick, ctx)
+  check(top.score === 30 * 680 + 25 * 600, `두 은행 추천: ${top.ids.join(' + ')} (평균 ${(top.score / 5500).toFixed(2)}%)`)
 }
 
-console.log('\n[8] 데이터 파일 형식')
+console.log('\n[9] 데이터 파일 형식')
 const date = /^\d{4}-\d{2}-\d{2}$/
 const bad = []
 const url = (u) => typeof u === 'string' && u.startsWith('https://')
 const meta = (n, o) => { if (!url(o.sourceUrl) || !date.test(o.lastUpdated)) bad.push(`${n}: 링크/기준일`) }
-const abilities = new Set([...youth.abilities.map((a) => a.id), 'event'])
-for (const b of youth.banks) {
-  meta(b.name, b)
-  if (!['공시됨', '출시 예정'].includes(b.status)) bad.push(`${b.name}: status`)
-  if (b.status === '출시 예정' && (b.maxRate !== null || b.conditions.length)) bad.push(`${b.name}: 출시 전 금리가 들어 있음`)
-  if (new Set(b.conditions.map((x) => x.id)).size !== b.conditions.length) bad.push(`${b.name}: 조건 id 중복`)
-  for (const x of b.conditions) if (!(x.rate > 0) || !x.desc || !x.needs.every((n) => abilities.has(n)) || !['쉬움', '보통', '까다로움', '자격 조건'].includes(x.difficulty)) bad.push(`${b.name}: ${x.name}`)
-}
-const cats = new Set(military.categories.map((x) => x.id))
-for (const b of military.banks) {
-  meta(b.name, b)
-  if (b.baseRates.length !== military.terms.length || b.baseRates.some((r) => !(r > 0))) bad.push(`${b.name}: 기본금리`)
-  for (const x of b.conditions) if (!(x.rate > 0) || !x.desc || !cats.has(x.category)) bad.push(`${b.name}: ${x.name}`)
+for (const [name, data, n] of [['청년미래적금', youth, 15], ['군적금', military, 14]]) {
+  if (data.banks.length !== n) bad.push(`${name}: 은행 수`)
+  const needs = new Set([...data.abilities.map((a) => a.id), 'event'])
+  for (const b of data.banks) {
+    meta(`${name} ${b.name}`, b)
+    if (b.productUrl && !url(b.productUrl)) bad.push(`${b.name}: 상품 링크`)
+    if (!['공시됨', '출시 예정'].includes(b.status)) bad.push(`${b.name}: status`)
+    if (b.status === '출시 예정' && (b.publishedMax !== null || b.conditions.length)) bad.push(`${b.name}: 출시 전 금리가 들어 있음`)
+    if (b.baseRates && (b.baseRates.length !== data.terms.length || b.baseRates.some((r) => !(r > 0)))) bad.push(`${b.name}: 기본금리`)
+    if (new Set(b.conditions.map((x) => x.id)).size !== b.conditions.length) bad.push(`${b.name}: 조건 id 중복`)
+    for (const x of b.conditions) {
+      const ok = x.rate > 0 && x.criteria?.length > 10 && x.tip && 'period' in x && 'caution' in x && x.needs.every((k) => needs.has(k))
+        && ['쉬움', '보통', '까다로움'].includes(x.difficulty) && ['common', 'general', 'special', 'event'].includes(x.kind)
+        && (x.kind !== 'event' || x.until) && (x.kind === 'special') === x.needs.includes('special')
+      if (!ok) bad.push(`${name} ${b.name}: ${x.name}`)
+    }
+  }
 }
 meta('군적금 제도', military.product)
 for (const [n, o] of [...Object.entries(policies.bases), ['eligibility', policies.eligibility], ['officialExamples', ex], ['leapSwitch', policies.leapSwitch], ...policies.schedule.map((s) => [s.label, s])]) meta(`policies ${n}`, o)

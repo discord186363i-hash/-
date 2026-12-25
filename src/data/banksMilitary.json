@@ -73,7 +73,7 @@
    "label": "15개월 이상"
   }
  ],
- "categories": [
+ "abilities": [
   {
    "id": "salary",
    "label": "군 급여이체"
@@ -101,9 +101,13 @@
   {
    "id": "etc",
    "label": "그 밖의 조건"
+  },
+  {
+   "id": "special",
+   "label": "기초생활수급자"
   }
  ],
- "defaultCategories": [
+ "defaultAbilities": [
   "salary",
   "housing",
   "card",
@@ -113,6 +117,7 @@
   {
    "id": "kb",
    "name": "KB국민은행",
+   "status": "공시됨",
    "baseRates": [
     4.0,
     4.0,
@@ -120,31 +125,79 @@
     4.6,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 5.0,
+   "publishedIncludes": [
+    "special"
+   ],
    "conditions": [
-    {
-     "id": "housing",
-     "name": "주택청약 보유",
-     "rate": 1.0,
-     "category": "housing",
-     "desc": "만기 전전월 말일에 국민은행 주택청약종합저축 보유"
-    },
     {
      "id": "salary",
      "name": "급여이체",
      "rate": 1.0,
-     "category": "salary",
-     "desc": "계약기간의 3분의 2 동안 매월 10만 원 이상 급여이체"
+     "kind": "general",
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "보통",
+     "criteria": "국군재정관리단이 보내는 군 급여를 국민은행 통장으로 매월 10만 원 이상 받으면 돼요. 사회복무요원은 KB나라사랑우대통장에 건별 30만 원 이상, ‘월급·급여·수당·봉급·임금’ 등이 적힌 입금도 인정돼요.",
+     "period": "적금 기간의 3분의 2 이상이에요. 18개월이면 12개월 이상이에요. 가입한 달부터 만기 전전월 말일까지 세요.",
+     "caution": "국민은행 창구나 현금지급기로 넣은 돈, 내 국민은행 계좌에서 옮긴 돈은 제외돼요.",
+     "tip": "군 급여 통장을 국민은행으로 정하면 저절로 채워져요."
+    },
+    {
+     "id": "housing",
+     "name": "주택청약 보유",
+     "rate": 1.0,
+     "kind": "general",
+     "needs": [
+      "housing"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "국민은행 주택청약종합저축(청년 주택드림 청약통장 포함)을 갖고 있으면 돼요.",
+     "period": "만기 전전월 말일에 갖고 있어야 해요.",
+     "caution": "적금 기간이 3개월 이상일 때만 적용돼요.",
+     "tip": "청약 우대가 1.0%p로 가장 큰 편이에요. 청약통장은 전 금융기관에 하나만 만들 수 있으니, 이미 있는 은행을 고르는 게 좋아요.",
+     "minMonths": 3
+    },
+    {
+     "id": "special",
+     "name": "기초생활수급자",
+     "rate": 3.0,
+     "kind": "special",
+     "needs": [
+      "special"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "본인 이름의 ‘수급자증명서’나 ‘사회보장급여 중지통지서(중지사유: 군입대)’를 국민은행 지점에 내면 돼요.",
+     "period": "만기 전전월 말일까지 내야 해요.",
+     "caution": "적금 기간이 3개월 이상이어야 하고, 개인정보 동의서도 함께 써야 해요.",
+     "tip": "해당되면 꼭 챙기세요. 입대 전에 서류를 준비해 두면 편해요.",
+     "minMonths": 3
+    },
+    {
+     "id": "club",
+     "name": "밀리터리클럽 이벤트",
+     "rate": 0.5,
+     "kind": "event",
+     "needs": [
+      "event"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "KB Youth Club 안의 ‘밀리터리클럽’ 서비스에 동의하고 가입해 두면 돼요.",
+     "period": "2026년 9월 11일~2027년 1월 25일에 적금에 가입하고, 만기 전전월 말일에 밀리터리클럽 회원이어야 해요.",
+     "caution": "적금 기간이 3개월 이상일 때만 적용돼요.",
+     "tip": "적금에 가입하면서 앱에서 함께 신청하세요.",
+     "since": "2026-09-11",
+     "until": "2027-01-25",
+     "minMonths": 3
     }
    ],
-   "special": {
-    "name": "기초생활수급자",
-    "rate": 3.0,
-    "desc": "만기 전전월 말일까지 영업점에 증빙서류 제출"
-   },
    "perks": [],
+   "notes": [],
    "onlineSocial": "가능",
-   "note": "이벤트 우대 0.5%p가 따로 있지만 조건이 공시에 없어 계산에서 뺐어요. 공식 공시 확인 필요.",
+   "detail": "은행 원문 확인",
+   "productUrl": "https://obank.kbstar.com/quics?page=C111547",
    "phone": "1588-9999",
    "bankUpdated": "2026-12-21",
    "lastUpdated": "2026-12-25",
@@ -153,6 +206,7 @@
   {
    "id": "shinhan",
    "name": "신한은행",
+   "status": "공시됨",
    "baseRates": [
     3.5,
     3.5,
@@ -160,44 +214,85 @@
     4.5,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 5.6,
+   "publishedIncludes": [
+    "special",
+    "event"
+   ],
    "conditions": [
-    {
-     "id": "housing",
-     "name": "주택청약",
-     "rate": 0.3,
-     "category": "housing",
-     "desc": "신한은행 주택청약 우대",
-     "minMonths": 6
-    },
     {
      "id": "salary",
      "name": "군 급여이체",
      "rate": 1.8,
-     "category": "salary",
-     "desc": "신한은행으로 군 급여이체",
+     "kind": "general",
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "신한은행 입출금 통장으로 군 급여를 12번 이상 받으면 돼요. 매월 10일(영업일 기준) 국군재정관리단이 보내는 정기 급여만 인정돼요.",
+     "period": "가입일부터 만기 전전월까지 12번 이상이에요. 그래서 적금 기간이 적어도 13개월은 돼야 채울 수 있어요.",
+     "caution": "내 계좌끼리 옮긴 돈, 다른 기관이 보낸 돈, 희망송금, 기타 수당은 제외돼요.",
+     "tip": "일반 장병 우대 중 폭이 가장 커요. 급여 통장을 신한은행으로 정하면 유리해요.",
+     "minMonths": 13
+    },
+    {
+     "id": "housing",
+     "name": "주택청약",
+     "rate": 0.3,
+     "kind": "general",
+     "needs": [
+      "housing"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "신한은행 주택청약종합저축(청년우대형 포함)을 갖고 있으면 돼요.",
+     "period": "적금 만기 전날까지 유지해야 해요.",
+     "caution": "적금 기간이 6개월 이상일 때만 적용돼요.",
+     "tip": "청약통장은 전 금융기관에 하나만 만들 수 있으니, 이미 있는 은행을 고르는 게 좋아요.",
+     "minMonths": 6
+    },
+    {
+     "id": "special",
+     "name": "기초생활수급자",
+     "rate": 3.0,
+     "kind": "special",
+     "needs": [
+      "special"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "본인 이름의 ‘수급자증명서’나 ‘사회보장급여 중지통지서(중지사유: 군입대)’를 신한은행에 내면 돼요.",
+     "period": "가입일부터 만기 전전월까지 내야 해요.",
+     "caution": "적금 기간이 6개월 이상일 때만 적용돼요.",
+     "tip": "해당되면 꼭 챙기세요. 입대 전에 서류를 준비해 두면 편해요.",
      "minMonths": 6
     },
     {
      "id": "stock",
-     "name": "증권 거래",
+     "name": "증권 거래 우대",
      "rate": 0.5,
-     "category": "etc",
-     "desc": "증권 거래 우대 (세부 기준은 은행 확인)",
+     "kind": "event",
+     "needs": [
+      "event"
+     ],
+     "difficulty": "보통",
+     "criteria": "신한은행과 연계된 신한투자증권 계좌(FNA, S-LITE, SOL LINK 등)로 증권 거래를 한 번 이상 하면 돼요.",
+     "period": "2026년 12월 31일까지 새로 가입한 분만 해당돼요. 거래는 가입일부터 만기 전전월까지 하면 돼요.",
+     "caution": "적금 기간이 6개월 이상일 때만 적용돼요. 주식 투자는 원금을 잃을 수 있어요.",
+     "tip": "한 번만 거래해도 되지만, 우대금리만 보고 투자를 시작하지는 마세요.",
+     "until": "2026-12-31",
      "minMonths": 6
     }
    ],
-   "special": {
-    "name": "기초생활수급자",
-    "rate": 3.0,
-    "desc": "기초생활수급자 우대",
-    "minMonths": 6
-   },
    "perks": [
-    "전역 후 1년간 이체·ATM 수수료 면제 (다른 은행 ATM은 월 5~10회)"
+    "전역 후 1년간 인터넷·모바일 이체 수수료 면제",
+    "전역 후 1년간 신한은행 현금지급기 출금 무료, 다른 은행 이체 월 10회·다른 은행 현금지급기 출금 월 5회 면제"
+   ],
+   "notes": [
+    "적금 기간이 6개월보다 짧으면 우대금리를 하나도 받을 수 없어요."
    ],
    "onlineSocial": "가능",
-   "note": "6개월 미만으로 가입하면 우대금리가 없어요.",
+   "detail": "은행 원문 확인",
+   "productUrl": "https://img.shinhan.com/sbank2016/seol/20180828906100000024LC000030.PDF",
    "phone": "1577-8000",
    "bankUpdated": "2026-12-21",
    "lastUpdated": "2026-12-25",
@@ -206,6 +301,7 @@
   {
    "id": "hana",
    "name": "하나은행",
+   "status": "공시됨",
    "baseRates": [
     3.5,
     3.5,
@@ -213,55 +309,104 @@
     4.6,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 5.6,
+   "publishedIncludes": [
+    "special"
+   ],
    "conditions": [
     {
      "id": "salary",
      "name": "군 급여 입금",
-     "rate": 1.6,
-     "category": "salary",
-     "desc": "하나은행 통장으로 12회 이상 군 급여 입금"
+     "rate": 1.8,
+     "kind": "general",
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "하나은행 입출금 통장으로 군 급여를 12번 이상 받으면 돼요. 국군재정관리단이 보낸 급여만 인정되고, 사회복무요원·대체복무요원은 일반 급여 입금도 똑같이 인정돼요.",
+     "period": "가입한 뒤 만기 전전월 말일까지 12번 이상이고, 한 달에 한 번만 세요. 그래서 적금 기간이 적어도 13개월은 돼야 채울 수 있어요.",
+     "caution": "적금 기간이 조건을 채우기에 너무 짧으면 우대를 받을 수 없어요.",
+     "tip": "신한은행과 함께 급여 우대가 가장 커요. 급여 통장을 하나은행으로 정하면 유리해요.",
+     "minMonths": 13
     },
     {
      "id": "housing",
      "name": "주택청약 보유",
-     "rate": 0.5,
-     "category": "housing",
-     "desc": "가입 3개월이 되는 달 말일에 하나은행 주택청약 보유"
+     "rate": 0.4,
+     "kind": "general",
+     "needs": [
+      "housing"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "하나은행 주택청약종합저축을 갖고 있으면 돼요.",
+     "period": "가입일부터 3개월이 되는 달의 말일에 갖고 있어야 해요.",
+     "caution": null,
+     "tip": "적금에 가입하고 석 달 안에 만들어도 돼요. 청약통장은 전 금융기관에 하나만 만들 수 있으니, 이미 있는 은행을 고르는 게 좋아요.",
+     "minMonths": 3
     },
     {
      "id": "mutual",
-     "name": "군인공제회 저축",
+     "name": "군인공제회 병 회원 저축",
      "rate": 0.2,
-     "category": "etc",
-     "desc": "군인공제회 병 회원 저축상품 가입"
+     "kind": "general",
+     "needs": [
+      "etc"
+     ],
+     "difficulty": "보통",
+     "criteria": "군인공제회 병 회원 저축상품에 가입하고 첫 회차를 넣어 회원이 되면 돼요.",
+     "period": "만기 전전월 말일까지 회원 자격을 얻어야 해요.",
+     "caution": null,
+     "tip": "병 회원 저축에 원래 관심이 있던 분만 챙기세요."
     },
     {
      "id": "card",
-     "name": "카드 결제",
+     "name": "하나카드 결제",
      "rate": 0.2,
-     "category": "card",
-     "desc": "하나카드 결제 3회 이상"
+     "kind": "general",
+     "needs": [
+      "card"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "하나은행 통장에 연결된 본인 하나카드(체크·신용)로 결제한 달이 3번 이상이면 돼요.",
+     "period": "만기 전전월 말일까지 세고, 한 달에 한 번만 인정돼요.",
+     "caution": "하나머니 충전 방식은 제외돼요.",
+     "tip": "석 달 동안 한 번씩만 쓰면 돼요.",
+     "minMonths": 4
+    },
+    {
+     "id": "special",
+     "name": "기초생활수급자",
+     "rate": 3.0,
+     "kind": "special",
+     "needs": [
+      "special"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "기초생활수급자임을 증빙하는 서류를 하나은행 영업점에 직접 내면 돼요.",
+     "period": "적금 만기 전날까지 내야 해요.",
+     "caution": null,
+     "tip": "해당되면 꼭 챙기세요. 입대 전에 서류를 준비해 두면 편해요."
     }
    ],
-   "special": {
-    "name": "기초생활수급자",
-    "rate": 3.0,
-    "desc": "기초생활수급자 증빙서류 제출"
-   },
    "perks": [
-    "군 급여이체 시 각종 수수료 면제"
+    "군 급여이체를 하면 각종 금융 수수료 면제"
+   ],
+   "notes": [
+    "하나은행이 2026년 10월 1일에 우대금리를 바꿨어요(급여 1.6→1.8%p, 청약 0.5→0.4%p). 은행연합회 공시에는 아직 바뀌기 전 값이 남아 있어, 여기서는 하나은행 상품 페이지 값을 썼어요."
    ],
    "onlineSocial": "가능",
-   "note": null,
+   "detail": "은행 원문 확인",
+   "productUrl": "https://www.kebhana.com/cont/mall/mall08/mall0801/mall080102/1456099_115157.jsp",
    "phone": "1599-1111",
-   "bankUpdated": "2026-12-21",
+   "bankUpdated": "2026-10-01",
    "lastUpdated": "2026-12-25",
-   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+   "sourceUrl": "https://www.kebhana.com/cont/mall/mall08/mall0801/mall080102/1456099_115157.jsp"
   },
   {
    "id": "woori",
    "name": "우리은행",
+   "status": "공시됨",
    "baseRates": [
     3.7,
     3.7,
@@ -269,46 +414,80 @@
     4.3,
     5.0
    ],
-   "generalCap": 1.0,
+   "bonusCap": 1.0,
+   "publishedBonus": 1.0,
+   "publishedIncludes": [],
    "conditions": [
     {
      "id": "autosave",
      "name": "적금 자동이체",
      "rate": 0.4,
-     "category": "autosave",
-     "desc": "우리은행 통장에서 매월 자동이체로 납입",
+     "kind": "general",
+     "needs": [
+      "autosave"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "우리은행 입출식 통장에서 이 적금으로 매월 자동이체하면 돼요.",
+     "period": "인정 기간의 절반 이상이에요. 인정 기간은 가입한 달과 만기 달을 뺀 기간이라, 18개월 적금이면 보통 8개월 정도예요.",
+     "caution": "직접 이체한 달은 세지 않아요. 적금 기간이 3개월보다 짧으면 받을 수 없어요.",
+     "tip": "가입하면서 자동이체를 함께 등록하면 상해보험 혜택 조건도 채울 수 있어요.",
      "minMonths": 3
     },
     {
      "id": "card",
-     "name": "카드 결제",
+     "name": "우리카드 결제",
      "rate": 0.2,
-     "category": "card",
-     "desc": "우리카드 매월 결제 실적",
+     "kind": "general",
+     "needs": [
+      "card"
+     ],
+     "difficulty": "까다로움",
+     "criteria": "우리은행 통장에서 우리카드(신용·체크) 결제금액이 매월 빠져나가면 돼요.",
+     "period": "가입한 달과 만기 달을 뺀 모든 달에 실적이 있어야 해요.",
+     "caution": "한 달이라도 빠지면 받지 못할 수 있어요. 적금 기간이 3개월보다 짧으면 받을 수 없어요.",
+     "tip": "훈련이나 파견으로 카드를 못 쓰는 달이 없는지 주의하세요.",
      "minMonths": 3
     },
     {
      "id": "housing",
      "name": "주택청약 보유",
      "rate": 0.2,
-     "category": "housing",
-     "desc": "가입할 때 우리은행 주택청약 보유"
+     "kind": "general",
+     "needs": [
+      "housing"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "우리은행 주택청약종합저축, 우리아이행복 주택청약, 청년 주택드림 청약통장 중 하나를 갖고 있으면 돼요.",
+     "period": "적금에 가입하는 달에 갖고 있어야 해요.",
+     "caution": "가입한 뒤에 만들면 인정되지 않아요.",
+     "tip": "청약통장은 전 금융기관에 하나만 만들 수 있으니, 이미 있는 은행을 고르는 게 좋아요."
     },
     {
      "id": "marketing",
      "name": "마케팅 동의",
      "rate": 0.2,
-     "category": "marketing",
-     "desc": "휴대폰·SMS 중 하나 이상 동의를 만기까지 유지"
+     "kind": "general",
+     "needs": [
+      "marketing"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "우리은행 마케팅 동의 항목 중 전화(휴대폰)나 문자 하나 이상에 동의하면 돼요.",
+     "period": "만기 해지할 때까지 유지해야 해요.",
+     "caution": "중간에 철회하면 받을 수 없어요.",
+     "tip": "가입할 때 동의만 하면 돼서 가장 쉬워요."
     }
    ],
-   "special": null,
    "perks": [
-    "무료 상해보험 (DB손해보험, 21개월)",
-    "우리은행 ATM 출금 수수료 무제한, 다른 은행 월 5회 면제"
+    "무료 상해보험(DB손해보험): 가입 다음 달 15일부터 21개월 보장",
+    "우리은행 현금지급기 출금 수수료 면제, 다른 은행 현금지급기 월 5회 면제",
+    "혜택을 받으려면 적금 자동이체 등록이나 우리은행 주택청약 가입 같은 조건을 채워야 해요."
+   ],
+   "notes": [
+    "기초생활수급자 우대는 은행 상품 페이지와 공시에 없어요."
    ],
    "onlineSocial": "가능",
-   "note": "부가 혜택은 가입할 때 조건을 채워야 해요. 기초생활수급자 우대는 공시에 없어요.",
+   "detail": "은행 원문 확인",
+   "productUrl": "https://spot.wooribank.com/pot/Dream?withyou=PODEP0019&PRD_CD=P010002283",
    "phone": "1588-5000",
    "bankUpdated": "2026-12-21",
    "lastUpdated": "2026-12-25",
@@ -317,6 +496,7 @@
   {
    "id": "nh",
    "name": "NH농협은행",
+   "status": "공시됨",
    "baseRates": [
     2.7,
     2.8,
@@ -324,39 +504,81 @@
     4.5,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 3.0,
+   "publishedIncludes": [
+    "special"
+   ],
    "conditions": [
     {
      "id": "amount",
      "name": "월 30만 원 납입",
      "rate": 0.5,
-     "category": "etc",
-     "desc": "가입 금액을 30만 원으로 정하고 건당 30만 원을 5회 이상 납입",
+     "kind": "general",
+     "needs": [
+      "etc"
+     ],
+     "difficulty": "보통",
+     "criteria": "처음 가입할 때 월 한도를 30만 원으로 정하고, 한 번에 30만 원씩 5번 이상 넣으면 돼요.",
+     "period": "가입한 달부터 만기 전월 말까지 5번 이상이에요.",
+     "caution": "나눠서 넣어 합계가 30만 원인 달은 인정되지 않아요. 적금 기간이 6개월 이상이어야 해요.",
+     "tip": "농협은행에 30만 원, 다른 은행에 25만 원을 넣는 조합에 맞아요.",
+     "minMonths": 6,
      "needsAmount": 30
     },
     {
      "id": "housing",
      "name": "주택청약 보유",
      "rate": 0.3,
-     "category": "housing",
-     "desc": "농협은행 주택청약 5회 이상 납입하고 보유"
+     "kind": "general",
+     "needs": [
+      "housing"
+     ],
+     "difficulty": "보통",
+     "criteria": "농협은행 주택청약종합저축이나 청년 주택드림 청약통장에 5번 이상 넣으면 돼요.",
+     "period": "가입한 달부터 만기 전월 말까지의 납입으로 판단해요. 전부터 갖고 있던 청약통장도 인정돼요.",
+     "caution": "갖고만 있으면 안 되고 5번 이상 넣어야 해요. 청약부금과 청약예금은 제외돼요. 적금 기간이 6개월 이상이어야 해요.",
+     "tip": "청약통장은 전 금융기관에 하나만 만들 수 있으니, 이미 있는 은행을 고르는 게 좋아요.",
+     "minMonths": 6
     },
     {
      "id": "card",
      "name": "NH카드 이용",
      "rate": 0.2,
-     "category": "card",
-     "desc": "월평균 10만 원 이상 이용"
+     "kind": "general",
+     "needs": [
+      "card"
+     ],
+     "difficulty": "보통",
+     "criteria": "농협은행이 발급한 개인 신용·체크카드를 월평균 10만 원 이상 쓰면 돼요.",
+     "period": "가입한 달부터 만기 전전월 말까지 승인된 금액의 월평균이에요.",
+     "caution": "적금 기간이 6개월 이상이어야 해요. 지역 농·축협이 아닌 농협은행 발급 카드여야 해요.",
+     "tip": "월평균이라 못 쓰는 달이 있어도 만회할 수 있어요.",
+     "minMonths": 6
+    },
+    {
+     "id": "special",
+     "name": "기초생활수급자",
+     "rate": 2.0,
+     "kind": "special",
+     "needs": [
+      "special"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "본인 이름의 ‘수급자증명서’나 ‘사회보장급여 중지통지서(중지사유: 군입대)’를 농협은행 영업점에 내면 돼요.",
+     "period": "적금 만기 전날까지 내고 우대금리를 등록해야 해요.",
+     "caution": "적금 기간이 6개월 이상일 때만 적용돼요.",
+     "tip": "해당되면 꼭 챙기세요. 입대 전에 서류를 준비해 두면 편해요.",
+     "minMonths": 6
     }
    ],
-   "special": {
-    "name": "기초생활수급자",
-    "rate": 2.0,
-    "desc": "기초생활수급자 증빙서류 제출"
-   },
    "perks": [],
+   "notes": [
+    "적금 기간이 6개월보다 짧으면 우대금리를 하나도 받을 수 없어요."
+   ],
    "onlineSocial": "가능",
-   "note": null,
+   "detail": "은행 원문 확인",
+   "productUrl": "https://img.nonghyup.com/file/ebank/product/guide/10000961_pi.pdf",
    "phone": "1661-3000",
    "bankUpdated": "2026-12-23",
    "lastUpdated": "2026-12-25",
@@ -365,6 +587,7 @@
   {
    "id": "ibk",
    "name": "IBK기업은행",
+   "status": "공시됨",
    "baseRates": [
     4.0,
     4.0,
@@ -372,45 +595,89 @@
     4.5,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 5.6,
+   "publishedIncludes": [
+    "special"
+   ],
    "conditions": [
     {
      "id": "salary",
-     "name": "급여이체",
+     "name": "군 급여이체",
      "rate": 1.2,
-     "category": "salary",
-     "desc": "30만 원 이상 급여이체 12회 이상"
+     "kind": "general",
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "기업은행 입출금 통장으로 30만 원 이상 급여를 12번 이상 받으면 돼요. 국군재정관리단이 보낸 급여, 기업은행 급여이체, ‘급여·월급·상여금’ 등이 적힌 다른 은행 이체가 인정돼요.",
+     "period": "계약기간 동안 12번 이상이고, 한 달에 한 번만 세요. 그래서 적금 기간이 적어도 12개월은 돼야 해요.",
+     "caution": "기업은행 창구와 현금지급기 입금, 기업은행 안에서의 자동이체는 제외돼요.",
+     "tip": "군 급여 통장을 기업은행으로 정하면 저절로 채워져요.",
+     "minMonths": 12
     },
     {
      "id": "housing",
-     "name": "주택청약 신규",
+     "name": "주택청약 보유",
      "rate": 0.5,
-     "category": "housing",
-     "desc": "기업은행 주택청약종합저축 새로 가입"
+     "kind": "general",
+     "needs": [
+      "housing"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "기업은행 주택청약종합저축(청년 주택드림 청약통장 포함)을 갖고 있으면 돼요.",
+     "period": "만기 시점에 갖고 있어야 해요.",
+     "caution": "은행연합회 공시에는 ‘신규한 경우’로 적혀 있으니, 전부터 갖고 있었다면 은행에 확인하세요.",
+     "tip": "청약통장은 전 금융기관에 하나만 만들 수 있으니, 이미 있는 은행을 고르는 게 좋아요."
     },
     {
      "id": "saving",
-     "name": "다른 적금 신규",
+     "name": "다른 적립식 상품 신규",
      "rate": 0.5,
-     "category": "etc",
-     "desc": "기업은행의 다른 적립식 상품 새로 가입"
+     "kind": "general",
+     "needs": [
+      "etc"
+     ],
+     "difficulty": "보통",
+     "criteria": "기업은행에서 적금, 펀드, 적립식 중금채 중 하나를 새로 만들면 돼요.",
+     "period": "계약기간 안에 새로 만들면 돼요. 유지 기간은 페이지에 적혀 있지 않아요.",
+     "caution": "장병내일준비적금은 제외돼요. 펀드는 원금을 잃을 수 있어요.",
+     "tip": "소액 적금을 하나 더 만드는 방법이 무난해요."
     },
     {
      "id": "card",
      "name": "나라사랑카드",
      "rate": 0.3,
-     "category": "card",
-     "desc": "기업은행 나라사랑카드 1회 이상 사용"
+     "kind": "general",
+     "needs": [
+      "card"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "기업은행 나라사랑카드를 한 번 이상 쓰면 돼요.",
+     "period": "계약기간 안에 한 번이에요. 매출표가 접수된 날을 기준으로 봐요.",
+     "caution": "다른 은행에서 만든 나라사랑카드는 해당되지 않아요.",
+     "tip": "한 번만 쓰면 끝나요. 나라사랑카드를 기업은행에서 만든 분은 꼭 챙기세요."
+    },
+    {
+     "id": "special",
+     "name": "기초생활수급자",
+     "rate": 3.1,
+     "kind": "special",
+     "needs": [
+      "special"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "본인 이름의 ‘수급자증명서’나 ‘사회보장급여 중지통지서(중지사유: 군입대)’를 기업은행 영업점을 방문해 내면 돼요.",
+     "period": "정확한 제출 마감은 페이지에 없으니 가입할 때 바로 내는 것이 안전해요.",
+     "caution": null,
+     "tip": "해당되면 꼭 챙기세요. 입대 전에 서류를 준비해 두면 편해요."
     }
    ],
-   "special": {
-    "name": "기초생활수급자",
-    "rate": 3.1,
-    "desc": "기초생활수급자 증빙서류 제출"
-   },
    "perks": [],
+   "notes": [],
    "onlineSocial": "가능",
-   "note": null,
+   "detail": "은행 원문 확인",
+   "productUrl": "https://mybank.ibk.co.kr/uib/jsp/guest/ntr/ntr70/ntr7010/PNTR701000_i2.jsp?lncd=01&grcd=21&tmcd=121&pdcd=0112",
    "phone": "1566-2566",
    "bankUpdated": "2026-12-22",
    "lastUpdated": "2026-12-25",
@@ -419,6 +686,7 @@
   {
    "id": "epost",
    "name": "우체국",
+   "status": "공시됨",
    "baseRates": [
     3.0,
     3.0,
@@ -426,41 +694,77 @@
     4.5,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 6.0,
+   "publishedIncludes": [
+    "special"
+   ],
    "conditions": [
-    {
-     "id": "autosave",
-     "name": "적금 자동이체",
-     "rate": 1.0,
-     "category": "autosave",
-     "desc": "적금 자동이체 납입"
-    },
     {
      "id": "first",
      "name": "우체국 적금 첫 거래",
      "rate": 1.1,
-     "category": "first",
-     "desc": "최근 6개월 우체국 적립식 예금 이력 없음"
+     "kind": "general",
+     "needs": [
+      "first"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "가입 전날부터 최근 6개월 안에 우체국 적립식 예금을 가입·유지·해지한 적이 없으면 돼요.",
+     "period": "가입할 때 판단해요.",
+     "caution": null,
+     "tip": "우체국 적금이 없던 분은 가입만 해도 1.1%p를 받아요."
+    },
+    {
+     "id": "autosave",
+     "name": "적금 자동이체",
+     "rate": 1.0,
+     "kind": "general",
+     "needs": [
+      "autosave"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "이 적금에 자동이체로 넣으면 돼요.",
+     "period": null,
+     "caution": null,
+     "tip": "다른 은행보다 자동이체 우대가 커요. 필요한 횟수는 우체국에 확인하세요."
     },
     {
      "id": "card",
      "name": "체크카드 이용",
      "rate": 0.6,
-     "category": "card",
-     "desc": "우체국 체크카드 이용",
+     "kind": "general",
+     "needs": [
+      "card"
+     ],
+     "difficulty": "보통",
+     "criteria": "우체국 체크카드를 쓰면 돼요.",
+     "period": null,
+     "caution": "적금 기간이 6개월 이상일 때만 적용돼요.",
+     "tip": "필요한 금액과 횟수는 공시에 없으니 가입할 때 꼭 물어보세요.",
      "minMonths": 6
+    },
+    {
+     "id": "special",
+     "name": "기초생활수급자",
+     "rate": 3.3,
+     "kind": "special",
+     "needs": [
+      "special"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "기초생활수급자면 받을 수 있어요.",
+     "period": null,
+     "caution": null,
+     "tip": "해당되면 꼭 챙기세요. 입대 전에 서류를 준비해 두면 편해요."
     }
    ],
-   "special": {
-    "name": "기초생활수급자",
-    "rate": 3.3,
-    "desc": "기초생활수급자 증빙서류 제출"
-   },
    "perks": [
     "우체국 휴일재해보장보험"
    ],
+   "notes": [],
    "onlineSocial": "가능",
-   "note": null,
+   "detail": "은행연합회 공시까지 확인",
+   "productUrl": "https://mall.epostbank.go.kr/IPDGDI0000.do?gds_cd=310106700101",
    "phone": "1588-1900",
    "bankUpdated": "2026-12-21",
    "lastUpdated": "2026-12-25",
@@ -469,6 +773,7 @@
   {
    "id": "suhyup",
    "name": "Sh수협은행",
+   "status": "공시됨",
    "baseRates": [
     3.5,
     3.5,
@@ -476,14 +781,19 @@
     4.5,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 0,
+   "publishedIncludes": [],
    "conditions": [],
-   "special": null,
    "perks": [
-    "가입 기간 이체·ATM 출금 수수료 면제 (제휴 ATM 제외)"
+    "가입 기간 동안 이체 수수료와 현금지급기 출금 수수료 면제 (제휴 현금지급기 등 일부 제외)"
+   ],
+   "notes": [
+    "은행연합회 공시에 ‘우대금리 없음’으로 나와요. 조건을 챙길 필요가 없는 대신 최고금리가 기본금리와 같아요."
    ],
    "onlineSocial": "가능",
-   "note": "공시에 ‘우대금리 없음’으로 나와요.",
+   "detail": "은행연합회 공시까지 확인",
+   "productUrl": "https://suhyup-bank.com/ib20/mnu/FPD00008?PRODNO=125",
    "phone": "1588-1515",
    "bankUpdated": "2026-12-21",
    "lastUpdated": "2026-12-25",
@@ -492,6 +802,7 @@
   {
    "id": "im",
    "name": "iM뱅크",
+   "status": "공시됨",
    "baseRates": [
     3.0,
     3.0,
@@ -499,29 +810,46 @@
     4.5,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 0.5,
+   "publishedIncludes": [],
    "conditions": [
     {
      "id": "housing",
      "name": "주택청약 보유",
      "rate": 0.2,
-     "category": "housing",
-     "desc": "가입 전에 iM뱅크 주택청약 보유"
+     "kind": "general",
+     "needs": [
+      "housing"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "iM뱅크에서 만든 주택청약 상품을 갖고 있으면 돼요.",
+     "period": "적금에 가입하기 전에 이미 갖고 있어야 해요.",
+     "caution": "적금 가입 뒤에 만들면 인정되지 않아요.",
+     "tip": "청약통장은 전 금융기관에 하나만 만들 수 있으니, 이미 있는 은행을 고르는 게 좋아요."
     },
     {
      "id": "card",
      "name": "체크카드 이용",
      "rate": 0.3,
-     "category": "card",
-     "desc": "만기일에 체크카드를 보유하고 결제 실적 있음"
+     "kind": "general",
+     "needs": [
+      "card"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "iM뱅크 체크카드를 갖고 있고, iM뱅크 통장을 결제계좌로 쓴 결제 실적이 있으면 돼요.",
+     "period": "가입일부터 만기 전날까지 실적이 있고, 만기일에 카드를 갖고 있어야 해요.",
+     "caution": "승인이 취소된 결제는 제외돼요.",
+     "tip": "공시에는 최소 금액이 없어요. 만기 전에 카드를 해지하지 마세요."
     }
    ],
-   "special": null,
    "perks": [
-    "만기 후 1년 안에 환전 30~50%, 해외송금 수수료 50% 우대"
+    "만기 해지 후 1년 안에 영업점 환전 수수료 30~50%, 해외송금 수수료 50% 우대"
    ],
+   "notes": [],
    "onlineSocial": "가능",
-   "note": null,
+   "detail": "은행연합회 공시까지 확인",
+   "productUrl": "https://www.imbank.co.kr",
    "phone": "1566-5050",
    "bankUpdated": "2026-12-21",
    "lastUpdated": "2026-12-25",
@@ -530,6 +858,7 @@
   {
    "id": "busan",
    "name": "BNK부산은행",
+   "status": "공시됨",
    "baseRates": [
     3.0,
     3.0,
@@ -537,20 +866,30 @@
     4.0,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 0.1,
+   "publishedIncludes": [],
    "conditions": [
     {
      "id": "housing",
      "name": "주택청약 보유",
      "rate": 0.1,
-     "category": "housing",
-     "desc": "만기 때 부산은행 주택청약 보유"
+     "kind": "general",
+     "needs": [
+      "housing"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "본인 이름의 주택청약종합저축을 갖고 있으면 돼요.",
+     "period": "만기 때 갖고 있어야 해요.",
+     "caution": null,
+     "tip": "청약통장은 전 금융기관에 하나만 만들 수 있으니, 이미 있는 은행을 고르는 게 좋아요."
     }
    ],
-   "special": null,
    "perks": [],
+   "notes": [],
    "onlineSocial": "가능",
-   "note": null,
+   "detail": "은행연합회 공시까지 확인",
+   "productUrl": "https://www.busanbank.co.kr/ib20/mnu/BHPCSC319002001",
    "phone": "1588-6200",
    "bankUpdated": "2026-12-21",
    "lastUpdated": "2026-12-25",
@@ -559,6 +898,7 @@
   {
    "id": "gwangju",
    "name": "광주은행",
+   "status": "공시됨",
    "baseRates": [
     2.9,
     3.2,
@@ -566,41 +906,72 @@
     4.2,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 0.5,
+   "publishedIncludes": [],
    "conditions": [
     {
      "id": "transfer",
      "name": "전자금융 이체",
      "rate": 0.2,
-     "category": "etc",
-     "desc": "모바일·인터넷 이체 5회 이상"
+     "kind": "general",
+     "needs": [
+      "etc"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "광주은행 입출금 통장에서 모바일·인터넷으로 5번 이상 이체하면 돼요. 다른 은행으로 보내도 돼요.",
+     "period": "가입일부터 만기 전날까지 5번 이상이에요.",
+     "caution": null,
+     "tip": "휴대폰으로 다섯 번만 이체하면 끝나요."
     },
     {
      "id": "autosave",
      "name": "적금 자동이체",
      "rate": 0.1,
-     "category": "autosave",
-     "desc": "자동이체로 5회 이상 납입"
+     "kind": "general",
+     "needs": [
+      "autosave"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "광주은행 입출금 통장에서 이 적금으로 자동이체해 5번 이상 넣으면 돼요.",
+     "period": null,
+     "caution": null,
+     "tip": "자동이체를 걸어 두면 저절로 채워져요."
     },
     {
      "id": "card",
      "name": "카드 이용",
      "rate": 0.1,
-     "category": "card",
-     "desc": "카드 사용 100만 원 이상"
+     "kind": "general",
+     "needs": [
+      "card"
+     ],
+     "difficulty": "보통",
+     "criteria": "신용카드나 체크카드를 100만 원 이상 쓰면 돼요.",
+     "period": "가입일부터 만기 전전월 말일까지 쓴 금액이에요.",
+     "caution": null,
+     "tip": "18개월이면 월평균 6만 원 정도예요."
     },
     {
      "id": "balance",
      "name": "통장 평균 잔액",
      "rate": 0.1,
-     "category": "etc",
-     "desc": "최근 3개월 평균 잔액 30만 원 이상"
+     "kind": "general",
+     "needs": [
+      "etc"
+     ],
+     "difficulty": "보통",
+     "criteria": "광주은행 입출금 통장의 최근 3개월 평균 잔액이 30만 원 이상이면 돼요.",
+     "period": "가입일부터 만기 전전월 말일 사이에 판단해요.",
+     "caution": null,
+     "tip": "군 급여를 이 통장으로 받으면 채우기 쉬워요."
     }
    ],
-   "special": null,
    "perks": [],
+   "notes": [],
    "onlineSocial": "가능",
-   "note": null,
+   "detail": "은행연합회 공시까지 확인",
+   "productUrl": "https://www.kjbank.com/ib20/mnu/FPMDPTR030000",
    "phone": "1600-4000",
    "bankUpdated": "2026-12-21",
    "lastUpdated": "2026-12-25",
@@ -609,6 +980,7 @@
   {
    "id": "jeonbuk",
    "name": "전북은행",
+   "status": "공시됨",
    "baseRates": [
     3.0,
     3.0,
@@ -616,12 +988,17 @@
     4.1,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 0,
+   "publishedIncludes": [],
    "conditions": [],
-   "special": null,
    "perks": [],
+   "notes": [
+    "은행연합회 공시에 별도 우대조건이 없어요."
+   ],
    "onlineSocial": "가능",
-   "note": "공시에 별도 우대조건이 없어요.",
+   "detail": "은행연합회 공시까지 확인",
+   "productUrl": "https://www.jbbank.co.kr/EFINANCE_MAIN.act",
    "phone": "1588-4477",
    "bankUpdated": "2026-12-21",
    "lastUpdated": "2026-12-25",
@@ -630,6 +1007,7 @@
   {
    "id": "kyongnam",
    "name": "BNK경남은행",
+   "status": "공시됨",
    "baseRates": [
     3.0,
     3.0,
@@ -637,20 +1015,30 @@
     4.5,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 0.1,
+   "publishedIncludes": [],
    "conditions": [
     {
      "id": "housing",
      "name": "주택청약 보유",
      "rate": 0.1,
-     "category": "housing",
-     "desc": "가입할 때 경남은행 주택청약 보유"
+     "kind": "general",
+     "needs": [
+      "housing"
+     ],
+     "difficulty": "쉬움",
+     "criteria": "본인 이름의 경남은행 주택청약종합저축(청년우대형 포함)을 갖고 있으면 돼요.",
+     "period": "적금에 가입하는 날 갖고 있어야 해요.",
+     "caution": "중도해지하면 우대금리를 받을 수 없어요.",
+     "tip": "청약통장은 전 금융기관에 하나만 만들 수 있으니, 이미 있는 은행을 고르는 게 좋아요."
     }
    ],
-   "special": null,
    "perks": [],
+   "notes": [],
    "onlineSocial": "가능",
-   "note": null,
+   "detail": "은행 원문 확인",
+   "productUrl": "https://www.knbank.co.kr/ib20/mnu/FPMREP020101000?FNC_PRD_NO=0000202034&FNC_PRD_DIS_CD=01",
    "phone": "1600-8585",
    "bankUpdated": "2026-12-21",
    "lastUpdated": "2026-12-25",
@@ -659,6 +1047,7 @@
   {
    "id": "jeju",
    "name": "제주은행",
+   "status": "공시됨",
    "baseRates": [
     3.5,
     3.5,
@@ -666,12 +1055,17 @@
     4.5,
     5.0
    ],
-   "generalCap": null,
+   "bonusCap": null,
+   "publishedBonus": 0,
+   "publishedIncludes": [],
    "conditions": [],
-   "special": null,
    "perks": [],
+   "notes": [
+    "은행연합회 공시에 별도 우대조건이 없어요."
+   ],
    "onlineSocial": "가능",
-   "note": "공시에 별도 우대조건이 없어요.",
+   "detail": "은행연합회 공시까지 확인",
+   "productUrl": "https://www.e-jejubank.com",
    "phone": "1588-0079",
    "bankUpdated": "2026-12-21",
    "lastUpdated": "2026-12-25",
