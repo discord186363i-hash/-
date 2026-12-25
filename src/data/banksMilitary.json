@@ -1,0 +1,681 @@
+{
+ "lastUpdated": "2026-12-25",
+ "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php",
+ "sourceName": "은행연합회 소비자포털 장병내일준비적금 금리 비교공시",
+ "product": {
+  "personMax": 55,
+  "bankMax": 30,
+  "step": 5,
+  "maxAccounts": 2,
+  "matchRate": 100,
+  "minMonths": 1,
+  "maxMonths": 24,
+  "lastUpdated": "2026-12-25",
+  "sourceUrl": "https://www.mnd.go.kr/mnd/288/subview.do",
+  "eligibility": "현역병, 상근예비역, 사회복무요원, 대체복무요원 (남은 복무기간 1개월 이상)",
+  "onlineActive": "현역병·상근예비역은 ‘나라사랑포털’ 앱에서 비대면으로 가입할 수 있어요. 가능한 은행은 앱에서 확인하세요.",
+  "onlineSocial": "사회복무요원은 나라사랑포털 앱에서 확인서를 발급받아 14개 은행 모두 비대면으로 가입할 수 있어요. 단, 현역에서 사회복무요원으로 바뀐 분은 은행에 직접 가야 해요.",
+  "onlineSourceUrl": "https://www.mma.go.kr/board/boardView.do?mc=usr0000379&gesipan_id=2&gsgeul_no=1518779",
+  "tax": "이자 비과세는 현행법상 2026년 12월 31일 가입분까지예요. 정부가 2029년 말까지 연장하는 안을 냈지만, 공포된 법에 반영됐는지는 아직 확인되지 않았어요. 2027년에 가입한다면 은행에 꼭 확인하세요.",
+  "taxSourceUrl": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1024359131",
+  "early": "만기 전에 해지하면 매칭지원금과 비과세 혜택을 받을 수 없어요.",
+  "example": {
+   "monthly": 40,
+   "months": 18,
+   "rate": 5,
+   "principal": 720,
+   "interest": 28.5,
+   "matching": 720,
+   "total": 1468.5
+  }
+ },
+ "services": [
+  {
+   "id": "army",
+   "label": "육군·해병대·상근",
+   "months": 18
+  },
+  {
+   "id": "navy",
+   "label": "해군",
+   "months": 20
+  },
+  {
+   "id": "air",
+   "label": "공군·사회복무",
+   "months": 21
+  },
+  {
+   "id": "alt",
+   "label": "대체복무",
+   "months": 24
+  }
+ ],
+ "terms": [
+  {
+   "from": 1,
+   "label": "1~2개월"
+  },
+  {
+   "from": 3,
+   "label": "3~5개월"
+  },
+  {
+   "from": 6,
+   "label": "6~11개월"
+  },
+  {
+   "from": 12,
+   "label": "12~14개월"
+  },
+  {
+   "from": 15,
+   "label": "15개월 이상"
+  }
+ ],
+ "categories": [
+  {
+   "id": "salary",
+   "label": "군 급여이체"
+  },
+  {
+   "id": "housing",
+   "label": "주택청약"
+  },
+  {
+   "id": "card",
+   "label": "카드 사용"
+  },
+  {
+   "id": "autosave",
+   "label": "적금 자동이체"
+  },
+  {
+   "id": "first",
+   "label": "첫 거래"
+  },
+  {
+   "id": "marketing",
+   "label": "마케팅 동의"
+  },
+  {
+   "id": "etc",
+   "label": "그 밖의 조건"
+  }
+ ],
+ "defaultCategories": [
+  "salary",
+  "housing",
+  "card",
+  "autosave"
+ ],
+ "banks": [
+  {
+   "id": "kb",
+   "name": "KB국민은행",
+   "baseRates": [
+    4.0,
+    4.0,
+    4.0,
+    4.6,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [
+    {
+     "id": "housing",
+     "name": "주택청약 보유",
+     "rate": 1.0,
+     "category": "housing",
+     "desc": "만기 전전월 말일에 국민은행 주택청약종합저축 보유"
+    },
+    {
+     "id": "salary",
+     "name": "급여이체",
+     "rate": 1.0,
+     "category": "salary",
+     "desc": "계약기간의 3분의 2 동안 매월 10만 원 이상 급여이체"
+    }
+   ],
+   "special": {
+    "name": "기초생활수급자",
+    "rate": 3.0,
+    "desc": "만기 전전월 말일까지 영업점에 증빙서류 제출"
+   },
+   "perks": [],
+   "onlineSocial": "가능",
+   "note": "이벤트 우대 0.5%p가 따로 있지만 조건이 공시에 없어 계산에서 뺐어요. 공식 공시 확인 필요.",
+   "phone": "1588-9999",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "shinhan",
+   "name": "신한은행",
+   "baseRates": [
+    3.5,
+    3.5,
+    4.0,
+    4.5,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [
+    {
+     "id": "housing",
+     "name": "주택청약",
+     "rate": 0.3,
+     "category": "housing",
+     "desc": "신한은행 주택청약 우대",
+     "minMonths": 6
+    },
+    {
+     "id": "salary",
+     "name": "군 급여이체",
+     "rate": 1.8,
+     "category": "salary",
+     "desc": "신한은행으로 군 급여이체",
+     "minMonths": 6
+    },
+    {
+     "id": "stock",
+     "name": "증권 거래",
+     "rate": 0.5,
+     "category": "etc",
+     "desc": "증권 거래 우대 (세부 기준은 은행 확인)",
+     "minMonths": 6
+    }
+   ],
+   "special": {
+    "name": "기초생활수급자",
+    "rate": 3.0,
+    "desc": "기초생활수급자 우대",
+    "minMonths": 6
+   },
+   "perks": [
+    "전역 후 1년간 이체·ATM 수수료 면제 (다른 은행 ATM은 월 5~10회)"
+   ],
+   "onlineSocial": "가능",
+   "note": "6개월 미만으로 가입하면 우대금리가 없어요.",
+   "phone": "1577-8000",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "hana",
+   "name": "하나은행",
+   "baseRates": [
+    3.5,
+    3.5,
+    3.5,
+    4.6,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [
+    {
+     "id": "salary",
+     "name": "군 급여 입금",
+     "rate": 1.6,
+     "category": "salary",
+     "desc": "하나은행 통장으로 12회 이상 군 급여 입금"
+    },
+    {
+     "id": "housing",
+     "name": "주택청약 보유",
+     "rate": 0.5,
+     "category": "housing",
+     "desc": "가입 3개월이 되는 달 말일에 하나은행 주택청약 보유"
+    },
+    {
+     "id": "mutual",
+     "name": "군인공제회 저축",
+     "rate": 0.2,
+     "category": "etc",
+     "desc": "군인공제회 병 회원 저축상품 가입"
+    },
+    {
+     "id": "card",
+     "name": "카드 결제",
+     "rate": 0.2,
+     "category": "card",
+     "desc": "하나카드 결제 3회 이상"
+    }
+   ],
+   "special": {
+    "name": "기초생활수급자",
+    "rate": 3.0,
+    "desc": "기초생활수급자 증빙서류 제출"
+   },
+   "perks": [
+    "군 급여이체 시 각종 수수료 면제"
+   ],
+   "onlineSocial": "가능",
+   "note": null,
+   "phone": "1599-1111",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "woori",
+   "name": "우리은행",
+   "baseRates": [
+    3.7,
+    3.7,
+    4.0,
+    4.3,
+    5.0
+   ],
+   "generalCap": 1.0,
+   "conditions": [
+    {
+     "id": "autosave",
+     "name": "적금 자동이체",
+     "rate": 0.4,
+     "category": "autosave",
+     "desc": "우리은행 통장에서 매월 자동이체로 납입",
+     "minMonths": 3
+    },
+    {
+     "id": "card",
+     "name": "카드 결제",
+     "rate": 0.2,
+     "category": "card",
+     "desc": "우리카드 매월 결제 실적",
+     "minMonths": 3
+    },
+    {
+     "id": "housing",
+     "name": "주택청약 보유",
+     "rate": 0.2,
+     "category": "housing",
+     "desc": "가입할 때 우리은행 주택청약 보유"
+    },
+    {
+     "id": "marketing",
+     "name": "마케팅 동의",
+     "rate": 0.2,
+     "category": "marketing",
+     "desc": "휴대폰·SMS 중 하나 이상 동의를 만기까지 유지"
+    }
+   ],
+   "special": null,
+   "perks": [
+    "무료 상해보험 (DB손해보험, 21개월)",
+    "우리은행 ATM 출금 수수료 무제한, 다른 은행 월 5회 면제"
+   ],
+   "onlineSocial": "가능",
+   "note": "부가 혜택은 가입할 때 조건을 채워야 해요. 기초생활수급자 우대는 공시에 없어요.",
+   "phone": "1588-5000",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "nh",
+   "name": "NH농협은행",
+   "baseRates": [
+    2.7,
+    2.8,
+    3.0,
+    4.5,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [
+    {
+     "id": "amount",
+     "name": "월 30만 원 납입",
+     "rate": 0.5,
+     "category": "etc",
+     "desc": "가입 금액을 30만 원으로 정하고 건당 30만 원을 5회 이상 납입",
+     "needsAmount": 30
+    },
+    {
+     "id": "housing",
+     "name": "주택청약 보유",
+     "rate": 0.3,
+     "category": "housing",
+     "desc": "농협은행 주택청약 5회 이상 납입하고 보유"
+    },
+    {
+     "id": "card",
+     "name": "NH카드 이용",
+     "rate": 0.2,
+     "category": "card",
+     "desc": "월평균 10만 원 이상 이용"
+    }
+   ],
+   "special": {
+    "name": "기초생활수급자",
+    "rate": 2.0,
+    "desc": "기초생활수급자 증빙서류 제출"
+   },
+   "perks": [],
+   "onlineSocial": "가능",
+   "note": null,
+   "phone": "1661-3000",
+   "bankUpdated": "2026-12-23",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "ibk",
+   "name": "IBK기업은행",
+   "baseRates": [
+    4.0,
+    4.0,
+    4.0,
+    4.5,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [
+    {
+     "id": "salary",
+     "name": "급여이체",
+     "rate": 1.2,
+     "category": "salary",
+     "desc": "30만 원 이상 급여이체 12회 이상"
+    },
+    {
+     "id": "housing",
+     "name": "주택청약 신규",
+     "rate": 0.5,
+     "category": "housing",
+     "desc": "기업은행 주택청약종합저축 새로 가입"
+    },
+    {
+     "id": "saving",
+     "name": "다른 적금 신규",
+     "rate": 0.5,
+     "category": "etc",
+     "desc": "기업은행의 다른 적립식 상품 새로 가입"
+    },
+    {
+     "id": "card",
+     "name": "나라사랑카드",
+     "rate": 0.3,
+     "category": "card",
+     "desc": "기업은행 나라사랑카드 1회 이상 사용"
+    }
+   ],
+   "special": {
+    "name": "기초생활수급자",
+    "rate": 3.1,
+    "desc": "기초생활수급자 증빙서류 제출"
+   },
+   "perks": [],
+   "onlineSocial": "가능",
+   "note": null,
+   "phone": "1566-2566",
+   "bankUpdated": "2026-12-22",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "epost",
+   "name": "우체국",
+   "baseRates": [
+    3.0,
+    3.0,
+    4.0,
+    4.5,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [
+    {
+     "id": "autosave",
+     "name": "적금 자동이체",
+     "rate": 1.0,
+     "category": "autosave",
+     "desc": "적금 자동이체 납입"
+    },
+    {
+     "id": "first",
+     "name": "우체국 적금 첫 거래",
+     "rate": 1.1,
+     "category": "first",
+     "desc": "최근 6개월 우체국 적립식 예금 이력 없음"
+    },
+    {
+     "id": "card",
+     "name": "체크카드 이용",
+     "rate": 0.6,
+     "category": "card",
+     "desc": "우체국 체크카드 이용",
+     "minMonths": 6
+    }
+   ],
+   "special": {
+    "name": "기초생활수급자",
+    "rate": 3.3,
+    "desc": "기초생활수급자 증빙서류 제출"
+   },
+   "perks": [
+    "우체국 휴일재해보장보험"
+   ],
+   "onlineSocial": "가능",
+   "note": null,
+   "phone": "1588-1900",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "suhyup",
+   "name": "Sh수협은행",
+   "baseRates": [
+    3.5,
+    3.5,
+    4.0,
+    4.5,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [],
+   "special": null,
+   "perks": [
+    "가입 기간 이체·ATM 출금 수수료 면제 (제휴 ATM 제외)"
+   ],
+   "onlineSocial": "가능",
+   "note": "공시에 ‘우대금리 없음’으로 나와요.",
+   "phone": "1588-1515",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "im",
+   "name": "iM뱅크",
+   "baseRates": [
+    3.0,
+    3.0,
+    4.0,
+    4.5,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [
+    {
+     "id": "housing",
+     "name": "주택청약 보유",
+     "rate": 0.2,
+     "category": "housing",
+     "desc": "가입 전에 iM뱅크 주택청약 보유"
+    },
+    {
+     "id": "card",
+     "name": "체크카드 이용",
+     "rate": 0.3,
+     "category": "card",
+     "desc": "만기일에 체크카드를 보유하고 결제 실적 있음"
+    }
+   ],
+   "special": null,
+   "perks": [
+    "만기 후 1년 안에 환전 30~50%, 해외송금 수수료 50% 우대"
+   ],
+   "onlineSocial": "가능",
+   "note": null,
+   "phone": "1566-5050",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "busan",
+   "name": "BNK부산은행",
+   "baseRates": [
+    3.0,
+    3.0,
+    3.5,
+    4.0,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [
+    {
+     "id": "housing",
+     "name": "주택청약 보유",
+     "rate": 0.1,
+     "category": "housing",
+     "desc": "만기 때 부산은행 주택청약 보유"
+    }
+   ],
+   "special": null,
+   "perks": [],
+   "onlineSocial": "가능",
+   "note": null,
+   "phone": "1588-6200",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "gwangju",
+   "name": "광주은행",
+   "baseRates": [
+    2.9,
+    3.2,
+    3.7,
+    4.2,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [
+    {
+     "id": "transfer",
+     "name": "전자금융 이체",
+     "rate": 0.2,
+     "category": "etc",
+     "desc": "모바일·인터넷 이체 5회 이상"
+    },
+    {
+     "id": "autosave",
+     "name": "적금 자동이체",
+     "rate": 0.1,
+     "category": "autosave",
+     "desc": "자동이체로 5회 이상 납입"
+    },
+    {
+     "id": "card",
+     "name": "카드 이용",
+     "rate": 0.1,
+     "category": "card",
+     "desc": "카드 사용 100만 원 이상"
+    },
+    {
+     "id": "balance",
+     "name": "통장 평균 잔액",
+     "rate": 0.1,
+     "category": "etc",
+     "desc": "최근 3개월 평균 잔액 30만 원 이상"
+    }
+   ],
+   "special": null,
+   "perks": [],
+   "onlineSocial": "가능",
+   "note": null,
+   "phone": "1600-4000",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "jeonbuk",
+   "name": "전북은행",
+   "baseRates": [
+    3.0,
+    3.0,
+    3.6,
+    4.1,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [],
+   "special": null,
+   "perks": [],
+   "onlineSocial": "가능",
+   "note": "공시에 별도 우대조건이 없어요.",
+   "phone": "1588-4477",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "kyongnam",
+   "name": "BNK경남은행",
+   "baseRates": [
+    3.0,
+    3.0,
+    3.7,
+    4.5,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [
+    {
+     "id": "housing",
+     "name": "주택청약 보유",
+     "rate": 0.1,
+     "category": "housing",
+     "desc": "가입할 때 경남은행 주택청약 보유"
+    }
+   ],
+   "special": null,
+   "perks": [],
+   "onlineSocial": "가능",
+   "note": null,
+   "phone": "1600-8585",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  },
+  {
+   "id": "jeju",
+   "name": "제주은행",
+   "baseRates": [
+    3.5,
+    3.5,
+    4.0,
+    4.5,
+    5.0
+   ],
+   "generalCap": null,
+   "conditions": [],
+   "special": null,
+   "perks": [],
+   "onlineSocial": "가능",
+   "note": "공시에 별도 우대조건이 없어요.",
+   "phone": "1588-0079",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_army_2.php"
+  }
+ ]
+}

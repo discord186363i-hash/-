@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import policies from '../data/policies.json'
 import { checkEligibility } from '../lib/eligibility.js'
-import { Choice, NumberInput, Select } from './controls.jsx'
+import { Choice, FoldCard, NumberInput, Select } from './controls.jsx'
 
 const rules = policies.eligibility
 const LEVEL = { likely: '해당 가능성이 높아요', check: '추가 확인이 필요해요', no: '가입이 어려울 수 있어요' }
@@ -14,15 +14,8 @@ export default function ConditionCheck({ basis, onApply }) {
   const type = policies.bases[basis].types.find((t) => t.id === r.type)
 
   return (
-    <details className="card group">
-      <summary className="flex min-h-11 list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
-        <span>
-          <span className="h2 block">어떤 유형인지 모르겠다면</span>
-          <span className="mt-1 block text-sub">나이·직장·소득을 고르면 맞는 유형을 찾아 드려요.</span>
-        </span>
-        <span aria-hidden="true" className="text-2xl text-sub transition-transform group-open:rotate-45">+</span>
-      </summary>
-      <div className="mt-5 grid gap-5 md:grid-cols-2">
+    <FoldCard title="어떤 유형인지 모르겠다면" sub="나이·직장·소득을 고르면 맞는 유형을 찾아 드려요.">
+      <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div className="grid grid-cols-2 gap-3">
           <label className="block"><span className="mb-1.5 block font-semibold">만 나이</span>
             <NumberInput value={a.age} min={15} max={50} step={1} onChange={(age) => set({ age })} className="field" /></label>
@@ -51,6 +44,6 @@ export default function ConditionCheck({ basis, onApply }) {
         {type && <button type="button" onClick={() => { onApply(type.id); setApplied(true) }} className="mt-3 min-h-11 rounded-xl bg-brand px-4 font-bold text-white">{applied ? '적용했어요' : '이 유형으로 계산하기'}</button>}
         <p className="mt-3 text-sm text-sub">간단한 안내일 뿐이며, 최종 판정은 서민금융진흥원 심사로 결정돼요.</p>
       </div>
-    </details>
+    </FoldCard>
   )
 }

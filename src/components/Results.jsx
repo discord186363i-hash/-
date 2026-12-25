@@ -10,12 +10,13 @@ export const PARTS = [
 const Dot = ({ color }) => <span aria-hidden="true" className="mr-2 inline-block size-3 rounded-sm" style={{ background: color }} />
 
 export function Breakdown({ result }) {
+  const share = (key) => (result.total ? (result[key] / result.total) * 100 : 0)
   return (
     <section className="card">
       <h2 className="h2">무엇으로 채워지나요?</h2>
-      <div className="mt-4 flex h-6 gap-0.5" role="img" aria-label={PARTS.map((p) => `${p.label} ${pct((result[p.key] / result.total) * 100)}`).join(', ')}>
+      <div className="mt-4 flex h-6 gap-0.5" role="img" aria-label={PARTS.map((p) => `${p.label} ${pct(share(p.key))}`).join(', ')}>
         {PARTS.filter((p) => result[p.key] > 0).map((p) => (
-          <div key={p.key} title={`${p.label} ${won(result[p.key])}`} className="first:rounded-l-sm last:rounded-r-sm" style={{ width: `${(result[p.key] / result.total) * 100}%`, background: p.color }} />
+          <div key={p.key} title={`${p.label} ${won(result[p.key])}`} className="first:rounded-l-sm last:rounded-r-sm" style={{ width: `${share(p.key)}%`, background: p.color }} />
         ))}
       </div>
       <table className="num mt-4 w-full">
@@ -25,7 +26,7 @@ export function Breakdown({ result }) {
             <tr key={p.key} className="border-b border-line">
               <th scope="row" className="py-3 text-left font-normal"><Dot color={p.color} />{p.label}</th>
               <td className="py-3 text-right font-semibold">{won(result[p.key])}</td>
-              <td className="w-16 py-3 text-right text-sub">{pct((result[p.key] / result.total) * 100)}</td>
+              <td className="w-16 py-3 text-right text-sub">{pct(share(p.key))}</td>
             </tr>
           ))}
           <tr className="font-bold"><th scope="row" className="py-3 text-left">합계</th><td className="py-3 text-right">{won(result.total)}</td><td className="py-3 text-right text-sub">100%</td></tr>

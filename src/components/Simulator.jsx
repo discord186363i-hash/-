@@ -1,31 +1,32 @@
-import { useState } from 'react'
 import policies from '../data/policies.json'
-import { simulate, timeline } from '../lib/calc.js'
+import { simulate, timeline, uniformPayments } from '../lib/calc.js'
+import { resolvePlan } from '../lib/plan.js'
 import { manwon, pct, won } from '../lib/format.js'
-import { Disclaimer } from '../App.jsx'
+import Disclaimer from './Disclaimer.jsx'
 import { Choice, SliderField } from './controls.jsx'
+import SegmentPlanner, { PlanCompare } from './SegmentPlanner.jsx'
 import ConditionCheck from './ConditionCheck.jsx'
 import { Breakdown, Timeline } from './Results.jsx'
 import LeapSwitch from './LeapSwitch.jsx'
 
 const P = policies.product
-const fixed = { term: P.termMonths, baseRate: P.baseRate, taxRate: P.generalTaxRate }
+const fixed = { baseRate: P.baseRate, taxRate: P.generalTaxRate }
+const full = uniformPayments(P.monthlyMax, P.termMonths, P.termMonths)
 
-export default function Simulator() {
-  const [basis, setBasis] = useState(policies.defaultBasis)
-  const [typeId, setTypeId] = useState(policies.bases[policies.defaultBasis].defaultType)
-  const [monthly, setMonthly] = useState(P.monthlyDefault / 10000)
-  const [rate, setRate] = useState(P.rateDefault)
-  const [months, setMonths] = useState(P.termMonths)
+export default function Simulator({ state, setState, onOpenBanks }) {
+  const { basis, typeId, rate, rateFrom, mode, monthly, months, plan } = state
+  const set = (patch) => setState((s) => ({ ...s, ...patch }))
 
   const { types } = policies.bases[basis]
   const type = types.find((t) => t.id === typeId)
   const changeBasis = (b) => {
-    setBasis(b)
-    if (!policies.bases[b].types.some((t) => t.id === typeId))
-      setTypeId(typeId === 'local' ? 'preferred' : policies.bases[b].defaultType)
+    const kept = policies.bases[b].types.some((t) => t.id === typeId)
+    set({ basis: b, typeId: kept ? typeId : typeId === 'local' ? 'preferred' : policies.bases[b].defaultType })
   }
-  const input = { monthly: monthly * 10000, months, rate, matchRate: type.matchRate, ...fixed }
+  const even = mode === 'even'
+  const resolved = resolvePlan(plan, P.termMonths, P.monthlyMax)
+  const payments = even ? uniformPayments(monthly * 10000, months, P.termMonths) : resolved.payments
+  const input = { payments, rate, matchRate: type.matchRate, ...fixed }
   const result = simulate(input)
 
   return (
@@ -35,14 +36,19 @@ export default function Simulator() {
           <h2 className="h2">조건을 골라 주세요</h2>
           <Choice label="적용 기준" value={basis} onChange={changeBasis}
             options={Object.entries(policies.bases).map(([id, b]) => ({ id, label: b.label }))} />
-          <Choice label="가입 유형" value={typeId} onChange={setTypeId} cols="grid-cols-3"
+          <Choice label="가입 유형" value={typeId} onChange={(v) => set({ typeId: v })} cols="grid-cols-3"
             options={types.map((t) => ({ id: t.id, label: t.name, sub: t.matchRate ? `기여금 ${t.matchRate}%` : '비과세만' }))} />
           <p className="-mt-3 text-sm text-sub">{type.desc}. {policies.bases[basis].status}</p>
-          <SliderField id="monthly" label="월 납입액" unit="만 원" value={monthly} min={P.monthlyMin / 10000} max={P.monthlyMax / 10000} step={1} onChange={setMonthly} />
-          <SliderField id="rate" label="적용 금리" unit="%" value={rate} min={P.rateMin} max={P.rateMax} step={0.1} onChange={setRate}
-            hint={<>{P.rateNote} <a className="link" href={P.rateCompareUrl} target="_blank" rel="noreferrer">기관별 금리 보기</a></>} />
-          <SliderField id="months" label="납입 기간" unit="개월" value={months} min={1} max={P.termMonths} step={1} onChange={setMonths}
-            hint={months < P.termMonths ? `${months}개월 동안만 넣고, 해지하지 않은 채 36개월 만기까지 두는 것으로 계산해요.` : '매달 같은 금액을 36개월 동안 넣는 것으로 계산해요.'} />
+          <SliderField id="rate" label="적용 금리" unit="%" value={rate} min={P.rateMin} max={P.rateMax} step={0.1} onChange={(v) => set({ rate: v, rateFrom: null })}
+            hint={rateFrom ? `${rateFrom}에서 내 조건으로 받을 수 있는 예상 금리를 넣었어요.` : P.rateNote} />
+          <button type="button" onClick={onOpenBanks} className="-mt-3 min-h-11 text-left font-semibold text-brand underline underline-offset-4">은행별로 내 예상 금리 알아보기</button>
+          <Choice label="납입 방식" value={mode} onChange={(v) => set({ mode: v })}
+            options={[{ id: 'even', label: '균등 납입', sub: '매달 같은 금액' }, { id: 'segments', label: '구간별 납입', sub: '기간마다 다른 금액' }]} />
+          {even ? <>
+            <SliderField id="monthly" label="월 납입액" unit="만 원" value={monthly} min={P.monthlyMin / 10000} max={P.monthlyMax / 10000} step={1} onChange={(v) => set({ monthly: v })} />
+            <SliderField id="months" label="납입 기간" unit="개월" value={months} min={1} max={P.termMonths} step={1} onChange={(v) => set({ months: v })}
+              hint={months < P.termMonths ? `${months}개월 동안만 넣고, 해지하지 않은 채 36개월 만기까지 두는 것으로 계산해요.` : '매달 같은 금액을 36개월 동안 넣는 것으로 계산해요.'} />
+          </> : <SegmentPlanner plan={plan} resolved={resolved} term={P.termMonths} cap={P.monthlyMax} onChange={(v) => set({ plan: v })} />}
         </section>
 
         <div className="space-y-5">
@@ -53,7 +59,7 @@ export default function Simulator() {
           <dl className="num mt-6 space-y-3 border-t border-white/20 pt-5">
             <Row label="내가 넣은 원금" value={won(result.principal)} />
             <Row label="더 받는 돈" value={`+${won(result.contribution + result.interest)}`} strong />
-            <Row label="매달 정부기여금" value={won(result.matchMonthly)} />
+            <Row label="정부기여금 합계" value={won(result.contribution)} />
           </dl>
           <div className="mt-5 rounded-xl bg-white/10 p-4">
             <p>세금 떼는 일반 적금이라면</p>
@@ -66,7 +72,9 @@ export default function Simulator() {
         </div>
       </div>
 
-      <ConditionCheck basis={basis} onApply={setTypeId} />
+      {!even && <PlanCompare mine={result} even={simulate({ ...input, payments: full })} />}
+
+      <ConditionCheck basis={basis} onApply={(v) => set({ typeId: v })} />
 
       <Timeline rows={timeline(input)} />
 
@@ -101,7 +109,7 @@ function Comparison({ input }) {
     const before = old.find((o) => o.id === t.from2026)
     return { ...t, before, a: simulate({ ...input, matchRate: before.matchRate }).total, b: simulate({ ...input, matchRate: t.matchRate }).total }
   })
-  const max = Math.max(...rows.map((r) => r.b))
+  const max = Math.max(...rows.map((r) => r.b), 1)
   return (
     <section className="card">
       <h2 className="h2">2026년 기준과 2027년 개편, 얼마나 달라지나요?</h2>
@@ -135,7 +143,7 @@ function Method() {
     <details className="card">
       <summary className="h2 min-h-11 content-center">어떻게 계산했나요?</summary>
       <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
-        <li>매달 초 같은 금액을 넣고, 이자는 단리로 계산해요. 첫 달에 넣은 돈은 36개월치, 마지막 달에 넣은 돈은 1개월치 이자가 붙어요.</li>
+        <li>1회차부터 36회차까지 달마다 넣은 금액을 하나씩 따로 계산해요. 매달 초에 넣는 것으로 보고, 이자는 단리예요. 첫 달에 넣은 돈은 36개월치, 마지막 달에 넣은 돈은 1개월치 이자가 붙어요.</li>
         <li>내가 넣은 돈에는 선택한 금리를, 정부기여금에는 기본금리 {P.baseRate}%를 적용해요. 기여금 금리는 공식 발표 금액에 맞춰 역산한 가정이라 실제와 다를 수 있어요.</li>
         <li>기여금은 납입한 달에 바로 들어온다고 가정해요. 실제로 한 달쯤 늦게 들어와도 차이는 대체로 1만~2만 원 이내예요. 소급분은 늦게 들어오는 만큼 이자가 조금 더 줄 수 있어요.</li>
         <li>환산 수익률은 (기여금 + 이자) ÷ (평균적으로 맡긴 돈 × 기간 × 84.6%)로 구해요.</li>
@@ -145,7 +153,7 @@ function Method() {
         <table className="num mt-2 w-full min-w-sm text-right">
           <thead><tr className="border-b border-line text-sm text-sub"><th className="py-2 text-left">2026년 기준</th><th>공식 발표</th><th>이 계산기</th><th>환산 수익률</th></tr></thead>
           <tbody>{ex.cases.map((c) => {
-            const r = simulate({ monthly: ex.monthly, months: ex.months, rate: c.rate, matchRate: c.matchRate, ...fixed })
+            const r = simulate({ payments: uniformPayments(ex.monthly, ex.months, P.termMonths), rate: c.rate, matchRate: c.matchRate, ...fixed })
             return <tr key={c.name + c.rate} className="border-b border-line"><th className="py-2 text-left font-normal">{c.name} · 금리 {c.rate}%</th><td>{c.totalManwon.toLocaleString()}만</td><td>{(r.total / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만</td><td>{pct(r.equivalentRate)}</td></tr>
           })}</tbody>
         </table>

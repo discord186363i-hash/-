@@ -1,0 +1,1188 @@
+{
+ "lastUpdated": "2026-12-25",
+ "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php",
+ "sourceName": "은행연합회 소비자포털 청년미래적금 금리 비교공시",
+ "difficultyNote": "쉬움·보통·까다로움은 유지 기간과 필요 금액을 보고 이 사이트가 정한 참고용 구분이에요. ‘자격 조건’은 노력보다 내 상황으로 정해지는 조건이에요.",
+ "abilities": [
+  {
+   "id": "income",
+   "label": "총급여 3,600만 원 이하",
+   "hint": "종합소득은 2,600만 원 이하"
+  },
+  {
+   "id": "counsel",
+   "label": "재무상담 받기",
+   "hint": "서민금융진흥원 무료 상담"
+  },
+  {
+   "id": "salary",
+   "label": "급여이체",
+   "hint": "보통 12~24개월 이상"
+  },
+  {
+   "id": "card",
+   "label": "카드 쓰기",
+   "hint": "월 10만~30만 원 정도"
+  },
+  {
+   "id": "cardHeavy",
+   "label": "카드 월 50만 원 이상",
+   "hint": "카카오뱅크 추가 우대"
+  },
+  {
+   "id": "first",
+   "label": "이 은행 첫 거래",
+   "hint": "최근 예적금이 없는 은행"
+  },
+  {
+   "id": "housing",
+   "label": "주택청약 보유",
+   "hint": "그 은행의 청약통장"
+  },
+  {
+   "id": "autosave",
+   "label": "적금 자동이체",
+   "hint": "그 은행 통장에서 납입"
+  },
+  {
+   "id": "marketing",
+   "label": "마케팅 동의",
+   "hint": "광고 수신 동의"
+  },
+  {
+   "id": "sme",
+   "label": "중소기업 재직자",
+   "hint": "우대형 가입자"
+  },
+  {
+   "id": "etc",
+   "label": "증권·마이데이터·예금",
+   "hint": "은행별 별도 조건"
+  }
+ ],
+ "defaultAbilities": [
+  "counsel",
+  "salary",
+  "autosave",
+  "marketing"
+ ],
+ "banks": [
+  {
+   "id": "kb",
+   "name": "KB국민은행",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 3.0,
+   "maxRate": 8.0,
+   "conditions": [
+    {
+     "id": "salary",
+     "name": "급여이체",
+     "rate": 1.0,
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "보통",
+     "desc": "국민은행 입출금 통장으로 급여가 12개월 이상 입금"
+    },
+    {
+     "id": "spend",
+     "name": "출금 실적",
+     "rate": 0.8,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "보통",
+     "desc": "공과금 자동이체 월 2건 이상 / KB리브모바일 요금 자동이체 / 국민카드 대금 출금 중 하나를 12개월 이상",
+     "cardAlternative": true
+    },
+    {
+     "id": "first",
+     "name": "거래 감사",
+     "rate": 0.5,
+     "needs": [
+      "first"
+     ],
+     "difficulty": "보통",
+     "desc": "KB청년도약계좌 가입 이력 / 최근 6개월 국민은행 예적금 없음 / 모임통장 총무(모임원 2명 이상) 중 하나"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [],
+   "phone": "1588-9999",
+   "bankUpdated": "2026-05-28",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "shinhan",
+   "name": "신한은행",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 3.0,
+   "maxRate": 8.0,
+   "conditions": [
+    {
+     "id": "salary",
+     "name": "소득이체",
+     "rate": 0.3,
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "보통",
+     "desc": "건당 50만 원 이상 급여(또는 신한카드 가맹점 대금)가 18개월 이상 입금"
+    },
+    {
+     "id": "salaryNew",
+     "name": "소득이체 특별우대",
+     "rate": 1.0,
+     "needs": [
+      "salary",
+      "first"
+     ],
+     "difficulty": "보통",
+     "desc": "가입 직전 6개월 동안 신한은행에 소득이체 실적이 없던 고객이 18개월 이상 소득이체"
+    },
+    {
+     "id": "card",
+     "name": "신한카드 결제",
+     "rate": 0.2,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "보통",
+     "desc": "신한카드(신용·체크)를 18개월 이상 사용"
+    },
+    {
+     "id": "stock",
+     "name": "증권 거래",
+     "rate": 0.5,
+     "needs": [
+      "etc"
+     ],
+     "difficulty": "까다로움",
+     "desc": "신한은행 증권연결계좌로 신한투자증권 거래 실적 3개월 이상"
+    },
+    {
+     "id": "first",
+     "name": "첫 거래·연계가입",
+     "rate": 0.3,
+     "needs": [
+      "first"
+     ],
+     "difficulty": "보통",
+     "desc": "가입 직전 6개월 신한은행 정기예금·적금이 없거나, 신한 청년도약계좌에서 연계가입"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [],
+   "phone": "1577-8000",
+   "bankUpdated": "2026-10-06",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "hana",
+   "name": "하나은행",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 3.0,
+   "maxRate": 8.0,
+   "conditions": [
+    {
+     "id": "salary",
+     "name": "급여·가맹점대금 이체",
+     "rate": 1.2,
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "까다로움",
+     "desc": "하나은행 통장으로 24회 이상 입금 (월 1회 인정)"
+    },
+    {
+     "id": "card",
+     "name": "카드 결제",
+     "rate": 0.6,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "까다로움",
+     "desc": "하나카드(신용·체크) 결제 실적 24회 이상 (월 1회 인정)"
+    },
+    {
+     "id": "first",
+     "name": "목돈마련 응원",
+     "rate": 0.5,
+     "needs": [
+      "first"
+     ],
+     "difficulty": "보통",
+     "desc": "가입 직전 1년간 하나은행 예적금 없음 (청년도약계좌·주택청약 등은 제외하고 봐요)"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [],
+   "phone": "1599-1111",
+   "bankUpdated": "2026-05-28",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "woori",
+   "name": "우리은행",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 3.0,
+   "maxRate": 8.0,
+   "groupCaps": {
+    "basic": 2.0,
+    "special": 1.0
+   },
+   "conditions": [
+    {
+     "id": "salary",
+     "name": "소득 입금",
+     "rate": 1.5,
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "보통",
+     "desc": "월 100만 원 이상 급여(또는 가맹점 대금)가 18회 이상 입금 (마케팅 동의 필요)",
+     "group": "basic",
+     "requires": [
+      "marketing"
+     ]
+    },
+    {
+     "id": "first",
+     "name": "거래 우대",
+     "rate": 0.5,
+     "needs": [
+      "first"
+     ],
+     "difficulty": "보통",
+     "desc": "최근 6개월 우리은행 정기예금·적금 없음, 또는 청년도약계좌에서 연계가입 (마케팅 동의 필요)",
+     "group": "basic",
+     "requires": [
+      "marketing"
+     ]
+    },
+    {
+     "id": "card",
+     "name": "생활 우대",
+     "rate": 0.5,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "보통",
+     "desc": "우리카드 대금 출금 / 동양·ABL생명 보험료 / 우리WON모바일 통신비 / 삼성월렛머니 충전 중 하나를 18회 이상 (마케팅 동의 필요)",
+     "group": "basic",
+     "cardAlternative": true,
+     "requires": [
+      "marketing"
+     ]
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true,
+     "group": "special"
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true,
+     "group": "special"
+    },
+    {
+     "id": "launch",
+     "name": "출시 기념",
+     "rate": 0.3,
+     "needs": [
+      "event"
+     ],
+     "difficulty": "쉬움",
+     "desc": "2026년 12월 31일까지 가입 신청한 경우",
+     "group": "special",
+     "until": "2026-12-31"
+    }
+   ],
+   "cautions": [
+    "소득 입금·거래·생활 우대는 합쳐서 최대 2.0%p까지만 인정돼요.",
+    "이 세 가지를 받으려면 우리금융그룹 마케팅 동의(휴대폰·SMS 중 하나)를 만기까지 유지해야 해요.",
+    "출시 기념 우대는 2026년 말 가입 신청분까지라, 3차 모집부터는 연장되지 않으면 최고 7.7%예요."
+   ],
+   "phone": "1588-5000",
+   "bankUpdated": "2026-06-22",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "nh",
+   "name": "NH농협은행",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 3.0,
+   "maxRate": 8.0,
+   "conditions": [
+    {
+     "id": "salary",
+     "name": "급여·가맹점대금 입금",
+     "rate": 1.0,
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "보통",
+     "desc": "농협은행 통장으로 18개월 이상 입금"
+    },
+    {
+     "id": "card",
+     "name": "NH카드 이용",
+     "rate": 0.7,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "보통",
+     "desc": "NH카드(신용·체크) 월평균 20만 원 이상"
+    },
+    {
+     "id": "first",
+     "name": "첫 거래·연계가입",
+     "rate": 0.3,
+     "needs": [
+      "first"
+     ],
+     "difficulty": "보통",
+     "desc": "가입 전 1년간 농협은행 예적금 없음, 또는 청년도약계좌에서 연계가입"
+    },
+    {
+     "id": "mydata",
+     "name": "NH마이데이터",
+     "rate": 0.3,
+     "needs": [
+      "etc"
+     ],
+     "difficulty": "보통",
+     "desc": "서비스에 가입하고 2개 업권 이상 자산 연결을 18개월 이상 유지"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [],
+   "phone": "1661-3000",
+   "bankUpdated": "2026-06-10",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "ibk",
+   "name": "IBK기업은행",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 3.0,
+   "maxRate": 8.0,
+   "conditions": [
+    {
+     "id": "salary",
+     "name": "급여이체",
+     "rate": 1.0,
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "까다로움",
+     "desc": "월 50만 원 이상 급여를 24개월 이상 이체"
+    },
+    {
+     "id": "card",
+     "name": "카드 이용",
+     "rate": 0.5,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "보통",
+     "desc": "기업은행 카드 월평균 30만 원 이상, 만기까지 카드 보유 (결제계좌도 기업은행)"
+    },
+    {
+     "id": "housing",
+     "name": "주택청약 보유",
+     "rate": 0.5,
+     "needs": [
+      "housing"
+     ],
+     "difficulty": "쉬움",
+     "desc": "만기 때 기업은행 주택청약종합저축(청년 주택드림 포함) 보유"
+    },
+    {
+     "id": "sme",
+     "name": "중소기업 재직자",
+     "rate": 0.3,
+     "needs": [
+      "sme"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "중소기업 재직자·신규취업자 우대형으로 가입"
+    },
+    {
+     "id": "first",
+     "name": "첫 거래·연계가입",
+     "rate": 0.5,
+     "needs": [
+      "first"
+     ],
+     "difficulty": "보통",
+     "desc": "IBK청년도약계좌에서 연계가입, 또는 기업은행 최초 고객(실명등록 3개월 이내 / 6개월 평균 잔액 0원)"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [],
+   "phone": "1566-2566",
+   "bankUpdated": "2026-12-21",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "epost",
+   "name": "우체국",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 3.0,
+   "maxRate": 8.0,
+   "conditions": [
+    {
+     "id": "event",
+     "name": "이벤트 우대",
+     "rate": 1.0,
+     "needs": [
+      "event"
+     ],
+     "difficulty": "쉬움",
+     "desc": "2026년 11월 16~27일(2차 계좌 개설 기간)에 가입한 경우",
+     "until": "2026-11-27"
+    },
+    {
+     "id": "first",
+     "name": "첫 거래 또는 급여",
+     "rate": 0.5,
+     "needs": [
+      "first",
+      "salary"
+     ],
+     "difficulty": "보통",
+     "desc": "최근 6개월 우체국 적금 이력 없음, 또는 급여이체(50만 원 이상) 12회 이상",
+     "any": true
+    },
+    {
+     "id": "card",
+     "name": "체크카드 이용",
+     "rate": 0.4,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "쉬움",
+     "desc": "가입한 달부터 3개월이 지난 달 말일까지 우체국 체크카드 20만 원 이상"
+    },
+    {
+     "id": "autosave",
+     "name": "적금 자동이체",
+     "rate": 0.4,
+     "needs": [
+      "autosave"
+     ],
+     "difficulty": "쉬움",
+     "desc": "우체국 통장에서 이 적금으로 월 1만 원 이상, 18개월 이상 자동이체"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [
+    "이벤트 우대(1.0%p)는 2차 계좌 개설 기간 가입자만 받을 수 있었어요. 3차 때 다시 열리지 않으면 최고 7.0%예요."
+   ],
+   "phone": "1599-1900",
+   "bankUpdated": "2026-09-30",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "suhyup",
+   "name": "Sh수협은행",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 2.0,
+   "maxRate": 7.0,
+   "conditions": [
+    {
+     "id": "salary",
+     "name": "급여이체",
+     "rate": 0.5,
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "까다로움",
+     "desc": "건당 50만 원 이상 급여이체 20개월 이상"
+    },
+    {
+     "id": "card",
+     "name": "카드 결제",
+     "rate": 0.6,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "까다로움",
+     "desc": "수협카드 대금 월 10만 원 이상 출금 20개월 이상"
+    },
+    {
+     "id": "marketing",
+     "name": "마케팅 동의",
+     "rate": 0.2,
+     "needs": [
+      "marketing"
+     ],
+     "difficulty": "쉬움",
+     "desc": "마케팅 안내수단 전체 동의를 만기 해지 때까지 유지"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [],
+   "phone": "1588-1515",
+   "bankUpdated": "2026-05-29",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "im",
+   "name": "iM뱅크",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 2.0,
+   "maxRate": 7.0,
+   "conditions": [
+    {
+     "id": "first",
+     "name": "최초 거래",
+     "rate": 0.3,
+     "needs": [
+      "first"
+     ],
+     "difficulty": "보통",
+     "desc": "실명정보 최초 등록 3개월 이내, 또는 직전 6개월 평균 잔액 0원"
+    },
+    {
+     "id": "marketing",
+     "name": "마케팅 동의",
+     "rate": 0.1,
+     "needs": [
+      "marketing"
+     ],
+     "difficulty": "쉬움",
+     "desc": "가입 전에 상품서비스 안내수단 전체 항목 동의"
+    },
+    {
+     "id": "autosave",
+     "name": "적금 자동이체",
+     "rate": 0.3,
+     "needs": [
+      "autosave"
+     ],
+     "difficulty": "보통",
+     "desc": "iM뱅크 통장에서 자동이체로 24개월 이상 납입"
+    },
+    {
+     "id": "salary",
+     "name": "급여 실적",
+     "rate": 0.3,
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "까다로움",
+     "desc": "월 50만 원 이상 급여이체 24개월 이상"
+    },
+    {
+     "id": "card",
+     "name": "카드 실적",
+     "rate": 0.3,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "까다로움",
+     "desc": "iM뱅크 BC카드 월 10만 원 이상 결제 24개월 이상"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [],
+   "phone": "1566-5050",
+   "bankUpdated": "2026-05-28",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "busan",
+   "name": "BNK부산은행",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 2.0,
+   "maxRate": 7.0,
+   "conditions": [
+    {
+     "id": "salary",
+     "name": "급여 실적",
+     "rate": 0.5,
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "보통",
+     "desc": "가입 기간 중 급여이체 18개월 이상"
+    },
+    {
+     "id": "card",
+     "name": "카드 이용",
+     "rate": 0.5,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "보통",
+     "desc": "신용·체크카드 누적 300만 원 이상 이용"
+    },
+    {
+     "id": "housing",
+     "name": "주택청약 보유",
+     "rate": 0.3,
+     "needs": [
+      "housing"
+     ],
+     "difficulty": "쉬움",
+     "desc": "부산은행 주택청약종합저축(청년 주택드림 포함) 보유"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [],
+   "phone": "1588-6200",
+   "bankUpdated": "2026-05-28",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "gwangju",
+   "name": "광주은행",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 2.0,
+   "maxRate": 7.0,
+   "conditions": [
+    {
+     "id": "first",
+     "name": "첫 거래·연계가입",
+     "rate": 0.5,
+     "needs": [
+      "first"
+     ],
+     "difficulty": "보통",
+     "desc": "광주은행 첫 거래, 또는 KJB청년도약계좌에서 연계가입"
+    },
+    {
+     "id": "salary",
+     "name": "급여 실적",
+     "rate": 0.3,
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "까다로움",
+     "desc": "급여이체 입금 30회 이상"
+    },
+    {
+     "id": "autosave",
+     "name": "적금 자동이체",
+     "rate": 0.2,
+     "needs": [
+      "autosave"
+     ],
+     "difficulty": "보통",
+     "desc": "광주은행 통장에서 자동이체로 20회 이상 납입 (첫 납입 제외)"
+    },
+    {
+     "id": "deposit",
+     "name": "정기예금 신규",
+     "rate": 0.3,
+     "needs": [
+      "etc"
+     ],
+     "difficulty": "까다로움",
+     "desc": "1년 이상 정기예금에 1,000만 원 이상 새로 가입해 만기 해지"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [],
+   "phone": "1600-4000",
+   "bankUpdated": "2026-06-01",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "jeonbuk",
+   "name": "전북은행",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 2.0,
+   "maxRate": 7.0,
+   "conditions": [
+    {
+     "id": "salary",
+     "name": "급여·가맹점 실적",
+     "rate": 0.5,
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "보통",
+     "desc": "월 50만 원 이상 급여이체(또는 가맹점 대금)가 계약기간의 절반 이상"
+    },
+    {
+     "id": "card",
+     "name": "JB카드 실적",
+     "rate": 0.3,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "보통",
+     "desc": "JB카드 사용 실적이 계약기간의 절반 이상"
+    },
+    {
+     "id": "autosave",
+     "name": "적금 자동이체",
+     "rate": 0.3,
+     "needs": [
+      "autosave"
+     ],
+     "difficulty": "보통",
+     "desc": "전북은행 통장에서 자동이체로 계약기간의 절반 이상 납입"
+    },
+    {
+     "id": "marketing",
+     "name": "마케팅 동의",
+     "rate": 0.2,
+     "needs": [
+      "marketing"
+     ],
+     "difficulty": "쉬움",
+     "desc": "가입할 때 마케팅 동의"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [],
+   "phone": "1588-4477",
+   "bankUpdated": "2026-05-28",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "kyongnam",
+   "name": "BNK경남은행",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 2.0,
+   "maxRate": 7.0,
+   "conditions": [
+    {
+     "id": "all",
+     "name": "청년미래 응원금리",
+     "rate": 0.3,
+     "needs": [],
+     "difficulty": "쉬움",
+     "desc": "가입하는 모든 고객에게 적용",
+     "auto": true
+    },
+    {
+     "id": "marketing",
+     "name": "마케팅 동의",
+     "rate": 0.1,
+     "needs": [
+      "marketing"
+     ],
+     "difficulty": "쉬움",
+     "desc": "가입 전에 은행 마케팅과 모바일 메시지 수신 동의"
+    },
+    {
+     "id": "salary",
+     "name": "급여·가맹점 입금",
+     "rate": 0.7,
+     "needs": [
+      "salary"
+     ],
+     "difficulty": "보통",
+     "desc": "급여일 앞 5영업일~뒤 10영업일 안에 건당 50만 원 이상 입금, 또는 가맹점 대금 입금 (계약기간의 절반 이상)"
+    },
+    {
+     "id": "card",
+     "name": "카드 이용",
+     "rate": 0.2,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "쉬움",
+     "desc": "가입한 달을 포함한 3개월간 10만 원 이상 사용"
+    },
+    {
+     "id": "first",
+     "name": "신규 고객",
+     "rate": 0.2,
+     "needs": [
+      "first"
+     ],
+     "difficulty": "보통",
+     "desc": "직전 1년간 경남은행 예적금 신규·해지 이력 없음"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [],
+   "phone": "1600-8585",
+   "bankUpdated": "2026-05-28",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "kakao",
+   "name": "카카오뱅크",
+   "status": "공시됨",
+   "baseRate": 5.0,
+   "maxBonus": 2.0,
+   "maxRate": 7.0,
+   "conditions": [
+    {
+     "id": "first",
+     "name": "최초 신규 고객",
+     "rate": 0.7,
+     "needs": [
+      "first"
+     ],
+     "difficulty": "보통",
+     "desc": "카카오뱅크 입출금통장을 처음 만들고 2개월 안에 청년미래적금 개설"
+    },
+    {
+     "id": "card30",
+     "name": "체크카드 월 30만 원",
+     "rate": 0.3,
+     "needs": [
+      "card"
+     ],
+     "difficulty": "까다로움",
+     "desc": "월 30만 원 이상 이용한 달이 24개월 이상",
+     "exclusive": "card"
+    },
+    {
+     "id": "card50",
+     "name": "체크카드 월 50만 원",
+     "rate": 0.6,
+     "needs": [
+      "cardHeavy"
+     ],
+     "difficulty": "까다로움",
+     "desc": "월 50만 원 이상 이용한 달이 24개월 이상 (월 30만 원 우대 대신 적용)",
+     "exclusive": "card"
+    },
+    {
+     "id": "income",
+     "name": "소득 우대",
+     "rate": 0.5,
+     "needs": [
+      "income"
+     ],
+     "difficulty": "자격 조건",
+     "desc": "가입 심사 때 총급여 3,600만 원(종합소득 2,600만 원) 이하",
+     "common": true
+    },
+    {
+     "id": "counsel",
+     "name": "청년 재무상담 이수",
+     "rate": 0.2,
+     "needs": [
+      "counsel"
+     ],
+     "difficulty": "쉬움",
+     "desc": "서민금융진흥원 ‘청년 모두를 위한 재무상담’ 이수 (만기 달의 3개월 전 말일까지 마치는 것이 안전해요)",
+     "common": true
+    }
+   ],
+   "cautions": [],
+   "phone": "1599-3333",
+   "bankUpdated": "2026-05-28",
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://portal.kfb.or.kr/compare/receiving_youth_future_2.php"
+  },
+  {
+   "id": "toss",
+   "name": "토스뱅크",
+   "status": "출시 예정",
+   "baseRate": null,
+   "maxBonus": null,
+   "maxRate": null,
+   "conditions": [],
+   "cautions": [
+    "3차 모집(2027년 1분기 예정)부터 참여할 예정이에요. 12월 25일 기준으로 은행연합회 공시에 아직 금리가 없어요."
+   ],
+   "phone": "1661-7654",
+   "bankUpdated": null,
+   "lastUpdated": "2026-12-25",
+   "sourceUrl": "https://www.fsc.go.kr/no010101/87820"
+  }
+ ]
+}

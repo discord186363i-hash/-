@@ -12,7 +12,6 @@
     "rateDefault": 7.0,
     "generalTaxRate": 0.154,
     "rateNote": "기본 5%에 기관별 우대금리 최대 2~3%p가 더해져요. 우대 조건은 기관마다 달라요.",
-    "rateCompareUrl": "https://portal.kfb.or.kr",
     "officialUrl": "https://fill4young.kinfa.or.kr/yfs/main"
   },
   "defaultBasis": "2027",
