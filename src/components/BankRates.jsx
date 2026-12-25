@@ -21,7 +21,7 @@ export default function BankRates({ data, months, pick, setPick, money, onUseRat
 
   const rows = open.map((bank) => {
     const checked = checkedConditions(bank, pick, ctx)
-    return { bank, checked, mine: breakdown(bank, checked, ctx), best: bestRates(bank, ctx), cardFree: !bank.conditions.some(needsCard) }
+    return { bank, checked, mine: breakdown(bank, checked, ctx), best: bestRates(bank, ctx), withClosed: bestRates(bank, { ...ctx, joined: true }).all.rate, cardFree: !bank.conditions.some(needsCard) }
   })
   const byName = (a, b) => a.bank.name.localeCompare(b.bank.name, 'ko')
   const order = {
@@ -70,7 +70,7 @@ export default function BankRates({ data, months, pick, setPick, money, onUseRat
                 <th key={h} className={`border-b border-line px-2 py-2 font-semibold ${i ? '' : 'sticky left-0 z-10 bg-white pl-0 text-left'}`}>{h}</th>)}
             </tr></thead>
             <tbody>
-              {sorted.map(({ bank, mine, best, cardFree }) => (
+              {sorted.map(({ bank, mine, best, withClosed, cardFree }) => (
                 <tr key={bank.id}>
                   <th className="sticky left-0 z-10 border-b border-line bg-white pr-2 text-left font-semibold">
                     <button type="button" onClick={() => jump(bank.id)} className="min-h-12 text-left text-brand underline underline-offset-4">{bank.name}</button>
@@ -79,7 +79,7 @@ export default function BankRates({ data, months, pick, setPick, money, onUseRat
                   <Td>{pct2(mine.base)}</Td>
                   <Td>+{pp(best.general.bonus)}</Td>
                   <Td strong>{pct2(best.general.rate)}</Td>
-                  <Td>{best.all.rate > best.general.rate ? pct2(best.all.rate) : '-'}</Td>
+                  <Td>{withClosed > best.general.rate ? pct2(withClosed) : '-'}{withClosed > best.all.rate && <span className="block text-sm text-sub">{best.all.rate > best.general.rate ? `지금은 ${pct2(best.all.rate)}` : '새 가입 불가'}</span>}</Td>
                   <Td strong><span className="text-brand">{pct2(mine.rate)}</span></Td>
                   <Td><Badge level={bankDifficulty(bank)} /></Td>
                 </tr>
