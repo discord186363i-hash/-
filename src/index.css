@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  --color-bg: #f3f5f8;
+  --color-ink: #14233b;
+  --color-sub: #52607a;
+  --color-line: #dbe1ea;
+  --color-navy: #12305c;
+  --color-brand: #1f5fc4;
+  --color-tint: #eaf1fd;
+  --color-principal: #2a6fd6;
+  --color-contribution: #d97310;
+  --color-interest: #12a07a;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg font-sans text-ink antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+  button, select, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid #7fb0f5; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-white p-5 sm:p-6; }
+  .h2 { @apply text-lg font-bold sm:text-xl; }
+  .link { @apply text-brand underline underline-offset-4; }
+  .field { @apply h-12 w-full rounded-xl border border-line bg-white px-3 text-base; }
+  .num { font-variant-numeric: tabular-nums; }
+  .range { @apply h-11 w-full appearance-none bg-transparent; }
+  .range::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--color-brand) var(--fill), var(--color-line) var(--fill)); }
+  .range::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--color-brand) var(--fill), var(--color-line) var(--fill)); }
+  .range::-webkit-slider-thumb { appearance: none; margin-top: -10px; height: 28px; width: 28px; border-radius: 50%; background: #fff; border: 7px solid var(--color-brand); box-shadow: 0 1px 4px rgb(20 35 59 / .3); }
+  .range::-moz-range-thumb { height: 14px; width: 14px; border-radius: 50%; background: #fff; border: 7px solid var(--color-brand); }
+}

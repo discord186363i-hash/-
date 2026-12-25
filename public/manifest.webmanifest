@@ -1,0 +1,13 @@
+{
+  "name": "청년미래적금 계산기",
+  "short_name": "청년적금",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f8",
+  "theme_color": "#12305c",
+  "icons": [
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
